@@ -9,6 +9,8 @@
 - lang: ISO 639-1 two-letter code, lowercase (en, fr, de, ...)
 - every .srt must have a matching .mkv
 
+Files under sourcedata/ (original, unconverted material) are not checked.
+
 Only file names are checked (via `git ls-files`), so annexed content does not
 need to be downloaded.
 """
@@ -54,6 +56,8 @@ def main():
 
     errors, movies, subs = {}, set(), []
     for path in files:
+        if path.startswith("sourcedata/"):
+            continue
         name = PurePosixPath(path).name
         suffix = PurePosixPath(name).suffix.lower()
 
