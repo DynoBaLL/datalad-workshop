@@ -1,0 +1,1 @@
+c8ca6704-d95f-4ada-9f01-6d7c1c56d7b0 autoenable=true bucket=public datacenter=US encryption=none host=datalad.s3.unige.ch name=s3 port=443 protocol=https storageclass=STANDARD type=S3 timestamp=1796903057s
