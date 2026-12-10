@@ -1,0 +1,16 @@
+name: Check file names
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check-names:
+    runs-on: ubuntu-latest
+    steps:
+      # Plain git checkout: annexed movies arrive as small pointer files,
+      # which is all we need to check their names. Nothing is fetched from S3.
+      - uses: actions/checkout@v4
+
+      - name: Check movie and subtitle naming convention
+        run: python3 .github/scripts/check_names.py
