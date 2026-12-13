@@ -41,8 +41,6 @@ You should see two siblings:
 - `origin`: GitHub, stores the history.
 - `s3`: the S3 storage, stores the movie content. It was enabled automatically.
 
-`sourcedata/` is empty: it is a subdataset (a dataset inside the dataset), installed only when needed. More on it in [Add a file](03_edit.md).
-
 On Windows you are on a branch called `adjusted/master(unlocked)`. This is normal: Windows has no symlinks, so git-annex works on an "unlocked" copy of `master`.
 
 ## Get a file

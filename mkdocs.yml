@@ -7,8 +7,8 @@ nav:
   - Home: index.md
   - Setup: 01_setup.md
   - Install: 02_install.md
-  - Edit: 03_edit.md
-  - Run: 04_run.md
+  - Add a file by hand: 03_edit.md
+  - Add it the DataLad way: 04_run.md
 markdown_extensions:
   - admonition
   - pymdownx.details

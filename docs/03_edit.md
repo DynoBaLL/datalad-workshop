@@ -1,119 +1,74 @@
-# 3. Add a file
+# 3. Add a file by hand
 
-We add the original Big Buck Bunny movie to `sourcedata/`, on our own branch.
-Instead of downloading it by hand, we let DataLad download it, so the dataset remembers where the file comes from.
+Branch: [`bunny`](https://github.com/DynoBaLL/datalad-workshop/tree/bunny)
 
-## The `sourcedata` subdataset
+We add the Big Buck Bunny movie the way most people would: download it, copy it into the dataset, save.
+It works, but the next page shows what this way loses.
 
-`sourcedata/` is not an ordinary folder: it is a **subdataset**, a DataLad dataset of its own, nested in `datalad-workshop`.
-It has its own history and its own GitHub repository ([datalad-workshop-sourcedata](https://github.com/DynoBaLL/datalad-workshop-sourcedata)).
-The main dataset only records *which version* of `sourcedata` it uses (one commit hash).
-
-This keeps original material separate from what is derived from it: the raw input can be reused in other projects without the results, and the results always point to the exact version of the input they were made from.
-
-After `datalad install`, `sourcedata/` is an empty folder: subdatasets are only installed when needed. Install it now (only its history, no file content):
+## Create a branch
 
 ```bash
-datalad get -n sourcedata
-```
-
-## Create a branch, in both datasets
-
-Use a name nobody else uses, for example your first name. The main dataset and the subdataset each need the branch:
-
-```bash
-git checkout -b <yourname>-bunny master
-git -C sourcedata checkout -b <yourname>-bunny master
+git checkout -b bunny master
 ```
 
 Giving `master` explicitly matters on Windows: it starts the branch from `master`, not from the internal `adjusted/master(unlocked)` branch.
 
-## Download the movie
+## Add the movie
 
-!!! note "Windows: install 7-Zip first"
-    DataLad unpacks archives with 7-Zip. Without it, `datalad download-url --archive` (below) and getting a file extracted from an archive (`datalad get`, `datalad run`, `datalad rerun` on page 4) fail on Windows with `a bytes-like object is required, not 'str'`.
+Download `big_buck_bunny_480p_stereo.avi.zip` from https://download.blender.org/peach/bigbuckbunny_movies/, unzip it, and put the `.avi` at the top of the dataset:
 
-    ```powershell
-    winget install 7zip.7zip
-    ```
+```
+datalad-workshop/
+├── big_buck_bunny_480p_stereo.avi
+├── Sintel.2010.1080p.fr.srt
+└── Sintel.2010.1080p.mkv
+```
 
-    Then put it on the PATH of your workshop terminal (again in every new terminal, or add `C:\Program Files\7-Zip` to your PATH in the Windows settings):
-
-    **PowerShell**
-
-    ```powershell
-    $env:Path = "C:\Program Files\7-Zip;$env:Path"
-    ```
-
-    **Git Bash**
-
-    ```bash
-    export PATH="/c/Program Files/7-Zip:$PATH"
-    ```
-
-    `7z` should now print its version.
-
-Go into the subdataset and download the archive:
+## Save
 
 ```bash
-cd sourcedata
-datalad download-url --archive -m "Download Big Buck Bunny 480p avi from blender.org" \
-  https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_stereo.avi.zip
+datalad status
 ```
 
-In PowerShell, replace the trailing `\` with a backtick `` ` ``, or put everything on one line.
-
-`download-url` downloads the zip, saves it, and records its URL. `--archive` then unpacks it, saves the `.avi`, and deletes the zip:
+```
+untracked: big_buck_bunny_480p_stereo.avi (file)
+```
 
 ```bash
-ls
-git log --oneline -3
+datalad save -m "Add bunny"
+datalad status
 ```
 
-```
-big_buck_bunny_480p_stereo.avi
-... [DATALAD] Added content extracted from archive big_buck_bunny_480p_stereo.avi.zip
-... Download Big Buck Bunny 480p avi from blender.org
-```
-
-!!! note "Why `cd sourcedata` and no `-O`"
-    Without `-O`, the file is saved in the current folder under its name from the URL. `-O sourcedata/` from the main dataset looks equivalent but, on Windows, DataLad reads it as a file name and saves `sourcedata.avi.zip` next to the folder.
-
-## Where does the content come from?
+Nothing left to save. The `.avi` is a binary file, so it went to git-annex, not git:
 
 ```bash
 git annex whereis big_buck_bunny_480p_stereo.avi
 ```
 
-```
-whereis big_buck_bunny_480p_stereo.avi (2 copies)
-    ... -- [datalad-archives]
-    ... -- <you>@<your computer>:.../sourcedata [here]
+For now it is only `[here]`: the content is on your computer only.
 
-  datalad-archives: dl+archive:MD5E-s156506238--....avi.zip#path=big_buck_bunny_480p_stereo.avi&size=156506028
-```
-
-Two copies: yours (`[here]`), and "inside the zip" (`datalad-archives`), which DataLad knows how to download from blender.org.
-So the `.avi` never has to be uploaded anywhere: anyone can `datalad get` it, and DataLad downloads and unpacks the zip for them.
-
-## Record the new version in the main dataset
-
-Go back to the main dataset:
+## Push and open a pull request
 
 ```bash
-cd ..
-datalad status
+datalad push --to origin
 ```
 
-```
-modified: sourcedata (dataset)
-```
+`origin` depends on `s3` (see [Install](02_install.md#prepare-for-pushing)), so the `.avi` content is uploaded to S3 first, then the branch goes to GitHub.
 
-The subdataset has new commits, but the main dataset still points to the old one. Save the new version:
+Open a pull request from `bunny` to `master`. The **Check file names** action runs on it and fails:
 
-```bash
-datalad save -d . -m "Add Big Buck Bunny avi to sourcedata" sourcedata
-datalad status
+```
+FAIL big_buck_bunny_480p_stereo.avi: '.avi' videos are not allowed, use .mkv
 ```
 
-Nothing left to save. `-d .` says: save in the main dataset (`.`) that `sourcedata` changed.
+The dataset only accepts `.mkv` movies named `<Title>.<Year>.<Resolution>.mkv`.
+
+## What is missing
+
+The file is versioned and stored, but the dataset knows nothing else about it:
+
+- **Where does it come from?** `git annex whereis` lists only your copy and S3. Nothing says it was downloaded from blender.org, or which file of the zip it is. If the S3 copy is lost, nobody knows where to get it again.
+- **How do we fix the name?** We could convert it with ffmpeg by hand and save the `.mkv`. The dataset would then contain a `.mkv` without any record of how it was made, or from what.
+- **Original or derived?** The original `.avi` and the converted `.mkv` would sit side by side, with nothing to tell them apart.
+
+The next page adds the same movie again and answers all three.
