@@ -36,12 +36,36 @@ ls
 datalad siblings
 ```
 
-You should see two siblings:
+You should see these siblings:
 
 - `origin`: GitHub, stores the history.
 - `s3`: the S3 storage, stores the movie content. It was enabled automatically.
+- `datalad-archives` (on some branches): DataLad's own remote for files extracted from a zip, used in step 4. It was also enabled automatically.
 
 On Windows you are on a branch called `adjusted/master(unlocked)`. This is normal: Windows has no symlinks, so git-annex works on an "unlocked" copy of `master`.
+
+## Approve the special remotes
+
+Since version 10.20261026, git-annex refuses to send any file until you approve each special remote that was enabled automatically. Without this step, your first `datalad push` fails with `Write prevented due to an unverified special remote`. Check your version with `git annex version`.
+
+```bash
+git annex verifyremote s3
+```
+
+It prints the configuration of the remote. Check that it shows `host=datalad.s3.unige.ch` and `bucket=public`, then run the `--safe` command it prints, for example:
+
+```bash
+git annex verifyremote s3 --safe 1
+```
+
+If `datalad-archives` is listed, approve it the same way. Its configuration only shows `externaltype=datalad-archives`: it reads files from archives inside the dataset and sends nothing to a server.
+
+```bash
+git annex verifyremote datalad-archives
+```
+
+!!! note "Why this check exists"
+    A special remote is configured by whoever created the dataset. The check makes sure your data cannot be sent to a location you did not expect.
 
 ## Get a file
 
