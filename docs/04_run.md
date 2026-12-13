@@ -3,15 +3,13 @@
 Branch: [`bunny-run`](https://github.com/DynoBaLL/datalad-workshop/tree/bunny-run)
 
 We add Big Buck Bunny again, and this time the dataset records everything: where the movie comes from, and how the `.mkv` was made from it.
-Each section below is one commit of the branch:
+Each section below is one or two commits of the branch:
 
-| Section | Commit |
+| Section | Commits |
 |---|---|
-| [Create the `sourcedata` subdataset](#create-the-sourcedata-subdataset) | `Add sourcedata subdataset for original material` |
 | [Add the conversion script](#add-the-conversion-script) | `Add code/convert_to_mkv.py: avi to mkv without re-encoding` |
-| [Download the movie](#download-the-movie) | `Add Big Buck Bunny avi to sourcedata (download-url from blender.org)` |
+| [Download the movie](#download-the-movie) | `Download Big Buck Bunny 480p avi from blender.org`, `[DATALAD] Added content extracted from archive ...` |
 | [Convert with `datalad run`](#convert-with-datalad-run) | `[DATALAD RUNCMD] Convert Big Buck Bunny to mkv with the naming convention` |
-| [Publish](#publish) | `[DATALAD] modified subdataset properties` |
 
 Requires [ffmpeg](https://ffmpeg.org/download.html) (`ffmpeg -version` to check).
 
@@ -20,19 +18,6 @@ Requires [ffmpeg](https://ffmpeg.org/download.html) (`ffmpeg -version` to check)
 ```bash
 git checkout -b bunny-run master
 ```
-
-## Create the `sourcedata` subdataset
-
-Original material goes into its own dataset, nested in the main one: a **subdataset**.
-
-```bash
-datalad create -d . -m "Add sourcedata subdataset for original material" sourcedata
-```
-
-`-d .` creates `sourcedata` as a new dataset *and* registers it in the main dataset (`.`), in one commit.
-
-A subdataset has its own history and, once published, its own repository. The main dataset only records *which version* of it it uses (one commit hash).
-This keeps the original material separate from what is derived from it: the raw input can be reused in other projects, and every result points to the exact version of the input it was made from.
 
 ## Add the conversion script
 
@@ -47,9 +32,6 @@ It is a text file, so it goes to git. It runs:
 ```
 ffmpeg -v error -y -i <input> -c copy -fflags +bitexact <output.mkv>
 ```
-
-- `-c copy`: only the container changes (avi → mkv). Nothing is re-encoded, so it takes seconds.
-- `-fflags +bitexact`: without it, ffmpeg writes a random ID into every mkv, so two identical runs give different files. With it, the same input always gives the same output, byte for byte.
 
 Keeping the code in the dataset means the provenance record (below) points to code that is versioned with the data.
 
@@ -78,12 +60,14 @@ Keeping the code in the dataset means the provenance record (below) points to co
 
     `7z` should now print its version.
 
-Instead of downloading the movie by hand, let DataLad download it into the subdataset:
+Original material goes into `sourcedata/`, separate from what is derived from it. Instead of downloading the movie by hand, let DataLad download it there:
 
 ```bash
+mkdir sourcedata
 cd sourcedata
 datalad download-url --archive -m "Download Big Buck Bunny 480p avi from blender.org" \
   https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_stereo.avi.zip
+cd ..
 ```
 
 In PowerShell, replace the trailing `\` with a backtick `` ` ``, or put everything on one line.
@@ -91,64 +75,33 @@ In PowerShell, replace the trailing `\` with a backtick `` ` ``, or put everythi
 `download-url` downloads the zip, saves it, and records its URL. `--archive` then unpacks it, saves the `.avi`, and deletes the zip:
 
 ```bash
-git log --oneline -3
+git log --oneline -2
 ```
 
 ```
-... [DATALAD] Added content extracted from archive big_buck_bunny_480p_stereo.avi.zip
+... [DATALAD] Added content extracted from archive sourcedata/big_buck_bunny_480p_stereo.avi.zip
 ... Download Big Buck Bunny 480p avi from blender.org
-... [DATALAD] new dataset
 ```
 
 !!! note "Why `cd sourcedata` and no `-O`"
-    Without `-O`, the file is saved in the current folder under its name from the URL. `-O sourcedata/` from the main dataset looks equivalent but, on Windows, DataLad reads it as a file name and saves `sourcedata.avi.zip` next to the folder.
+    Without `-O`, the file is saved in the current folder under its name from the URL. `-O sourcedata/` from the top of the dataset looks equivalent but, on Windows, DataLad reads it as a file name and saves `sourcedata.avi.zip` next to the folder.
 
 Where does the content come from now?
 
 ```bash
-git annex whereis big_buck_bunny_480p_stereo.avi
+git annex whereis sourcedata/big_buck_bunny_480p_stereo.avi
 ```
 
 ```
-whereis big_buck_bunny_480p_stereo.avi (2 copies)
+whereis sourcedata/big_buck_bunny_480p_stereo.avi (2 copies)
     ... -- [datalad-archives]
-    ... -- <you>@<your computer>:.../sourcedata [here]
+    ... -- <you>@<your computer>:... [here]
 
   datalad-archives: dl+archive:MD5E-s156506238--....avi.zip#path=big_buck_bunny_480p_stereo.avi&size=156506028
 ```
 
 Two copies: yours (`[here]`), and "inside the zip" (`datalad-archives`), which DataLad knows how to download from blender.org.
-The `.avi` never has to be uploaded anywhere: anyone can `datalad get` it, and DataLad downloads and unpacks the zip for them.
-
-### Record the new version in the main dataset
-
-!!! note "Windows: update `master` in the subdataset first"
-    On Windows the new subdataset works on `adjusted/master(unlocked)`, and its `master` does not have the new commits yet. Copy them over first, from inside `sourcedata/`:
-
-    ```bash
-    git annex sync --no-push --no-pull --no-content
-    ```
-
-    Otherwise the next `datalad save` reports nothing to save.
-
-Go back to the main dataset:
-
-```bash
-cd ..
-datalad status
-```
-
-```
-modified: sourcedata (dataset)
-```
-
-The subdataset has new commits, but the main dataset still points to the old one:
-
-```bash
-datalad save -d . -m "Add Big Buck Bunny avi to sourcedata (download-url from blender.org)" sourcedata
-```
-
-`-d .` says: save in the main dataset (`.`) that `sourcedata` changed.
+Anyone can `datalad get` it, even if no copy is uploaded anywhere: DataLad downloads and unpacks the zip for them.
 
 ## Convert with `datalad run`
 
@@ -159,8 +112,7 @@ The dataset follows a naming convention, checked automatically on GitHub:
 <Title>.<Year>.<Resolution>.<lang>.srt    Sintel.2010.1080p.fr.srt
 ```
 
-`datalad run` runs a command and saves the result, recording in the commit the exact command, its inputs and its outputs.
-From the main dataset (not from `sourcedata/`):
+`datalad run` runs a command and saves the result, recording in the commit the exact command, its inputs and its outputs:
 
 ```bash
 datalad run -m "Convert Big Buck Bunny to mkv with the naming convention" \
@@ -169,7 +121,7 @@ datalad run -m "Convert Big Buck Bunny to mkv with the naming convention" \
   "python code/convert_to_mkv.py {inputs} {outputs}"
 ```
 
-- `-i`: input. DataLad downloads it first (`datalad get`) if it is not present, even inside a subdataset.
+- `-i`: input. DataLad downloads it first (`datalad get`) if it is not present.
 - `-o`: output. DataLad unlocks it, so it can be overwritten, and saves it afterwards.
 - `{inputs}` / `{outputs}`: replaced by the paths given with `-i` / `-o`.
 
@@ -209,9 +161,9 @@ If the output is identical, there is nothing to save and no new commit is made:
 
 ```
 action summary:
-  get (notneeded: 3)
+  get (notneeded: 1)
   run (ok: 1)
-  save (notneeded: 2)
+  save (notneeded: 1)
 ```
 
 `save (notneeded)` is the proof: the same input and command produced exactly the same file.
@@ -221,28 +173,11 @@ action summary:
 
 ## Publish
 
-The subdataset needs its own repository. Create an empty one on GitHub (no README, no license); here it is [`datalad-workshop-sourcedata`](https://github.com/DynoBaLL/datalad-workshop-sourcedata). Doing this on your own data, use your own repository.
-
 ```bash
-datalad siblings add -d sourcedata -s origin --url https://github.com/DynoBaLL/datalad-workshop-sourcedata.git
-datalad subdatasets --set-property url https://github.com/DynoBaLL/datalad-workshop-sourcedata.git sourcedata
+datalad push --to origin
 ```
 
-- `siblings add -d sourcedata`: the subdataset gets GitHub as its `origin`.
-- `--set-property url`: the URL in `.gitmodules` is where clones install the subdataset from. The default, `./sourcedata`, only works next to the original. DataLad commits the change itself.
-
-The subdataset needs no S3: its content can always be downloaded again from blender.org.
-
-```bash
-datalad push --to origin -r
-```
-
-`-r` (recursive) pushes the subdataset first, then the main dataset:
-
-1. `sourcedata` goes to its own repository. The `.avi` is not uploaded.
-2. The main dataset: `origin` depends on `s3` (see [Install](02_install.md#prepare-for-pushing)), so the `.mkv` is uploaded to S3 first, then the branch goes to GitHub.
-
-On GitHub, set **master** as the default branch of the new repository (Settings → General → Default branch): GitHub picks the first branch pushed, which can be `git-annex`.
+`origin` depends on `s3` (see [Install](02_install.md#prepare-for-pushing)), so the content of the `.avi` and the `.mkv` is uploaded to S3 first, then the branch goes to GitHub.
 
 Open a pull request from `bunny-run` to `master`. This time **Check file names** passes: the new movie is `Big.Buck.Bunny.2008.480p.mkv`, and files inside `sourcedata/` are not checked.
 

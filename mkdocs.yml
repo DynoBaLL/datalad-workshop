@@ -9,6 +9,7 @@ nav:
   - Install: 02_install.md
   - Add a file by hand: 03_edit.md
   - Add it the DataLad way: 04_run.md
+  - Reuse the dataset: 05_reuse.md
 markdown_extensions:
   - admonition
   - pymdownx.details

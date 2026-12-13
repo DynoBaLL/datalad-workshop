@@ -1,6 +1,4 @@
-# 1. Setup (instructor only)
-
-This creates the workshop dataset once. Participants skip this page and start at `02_install.md`.
+# 1. Setup
 
 Set the S3 credentials first (see `02_install.md`): `initremote` needs them.
 
