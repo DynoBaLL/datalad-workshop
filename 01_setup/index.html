@@ -318,28 +318,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#add-the-conversion-script" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Add the conversion script
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#add-the-sourcedata-subdataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Add the sourcedata subdataset
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#publish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -499,28 +477,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#add-the-conversion-script" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Add the conversion script
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#add-the-sourcedata-subdataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Add the sourcedata subdataset
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#publish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -568,28 +524,10 @@
 datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--publish-depends<span class="w"> </span>s3
 </code></pre></div>
 <p><code>--publish-depends s3</code>: every <code>datalad push --to origin</code> first uploads the file content to S3, then pushes the history to GitHub.</p>
-<h2 id="add-the-conversion-script">Add the conversion script<a class="headerlink" href="#add-the-conversion-script" title="Permanent link">&para;</a></h2>
-<p>Copy <code>convert_to_mkv.py</code> into a <code>code/</code> folder and save it:</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>save<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add code/convert_to_mkv.py: avi to mkv without re-encoding"</span><span class="w"> </span>code/convert_to_mkv.py
-</code></pre></div>
-<p>It is a text file, so it goes to git (<code>text2git</code>). Participants call it with <code>datalad run</code> (page 4).</p>
-<h2 id="add-the-sourcedata-subdataset">Add the <code>sourcedata</code> subdataset<a class="headerlink" href="#add-the-sourcedata-subdataset" title="Permanent link">&para;</a></h2>
-<p>Create an empty repository <code>datalad-workshop-sourcedata</code> on GitHub first (no README, no license), then:</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>create<span class="w"> </span>-d<span class="w"> </span>.<span class="w"> </span>sourcedata
-datalad<span class="w"> </span>siblings<span class="w"> </span>add<span class="w"> </span>-d<span class="w"> </span>sourcedata<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-sourcedata.git
-datalad<span class="w"> </span>subdatasets<span class="w"> </span>--set-property<span class="w"> </span>url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-sourcedata.git<span class="w"> </span>sourcedata
-</code></pre></div>
-<ul>
-<li><code>create -d .</code>: creates <code>sourcedata</code> as a new dataset and registers it in the main dataset (<code>.</code>).</li>
-<li><code>siblings add -d sourcedata</code>: the subdataset gets its own GitHub repository.</li>
-<li><code>--set-property url</code>: the URL in <code>.gitmodules</code> is where clones install the subdataset from. The default, <code>./sourcedata</code>, only works next to the original. DataLad commits the change itself.</li>
-</ul>
-<p>The subdataset needs no S3: its files are added with <code>datalad download-url</code>, so their content can always be downloaded again from the web.</p>
 <h2 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h2>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin<span class="w"> </span>-r
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
 </code></pre></div>
-<p><code>-r</code> pushes the subdataset to its own repository, then the main dataset.</p>
-<p>On GitHub, set <strong>master</strong> as the default branch of <strong>both</strong> repositories (Settings → General → Default branch). For <code>datalad-workshop-sourcedata</code> it is easy to miss: GitHub picks the first branch pushed, which can be <code>git-annex</code>.</p>
+<p>On GitHub, set <strong>master</strong> as the default branch (Settings → General → Default branch).</p>
 
 
 
