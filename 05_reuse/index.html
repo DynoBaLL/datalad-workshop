@@ -683,6 +683,7 @@ Sintel,2010,1080p,888.0,Sintel.2010.1080p.mkv
 <p>The movies are not needed any more: drop them to free the space. The result stays, and the movies can be downloaded again at any time:</p>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>drop<span class="w"> </span>inputs/movies/Sintel.2010.1080p.mkv
 </code></pre></div>
+<p><code>drop</code> first checks that S3 still has a copy, so the S3 keys from <a href="../02_install/#s3-credentials">Install</a> must be set in this terminal too. Without them it refuses with <code>No publicurl is configured for this remote</code>.</p>
 <h2 id="reproduce-with-datalad-rerun">Reproduce with <code>datalad rerun</code><a class="headerlink" href="#reproduce-with-datalad-rerun" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>rerun<span class="w"> </span>&lt;<span class="nb">hash</span><span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span><span class="o">[</span>DATALAD<span class="w"> </span>RUNCMD<span class="o">]</span><span class="w"> </span>commit&gt;
 </code></pre></div>
