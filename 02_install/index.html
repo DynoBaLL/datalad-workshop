@@ -366,17 +366,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#prepare-for-pushing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prepare for pushing
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -547,17 +536,6 @@
   
 </li>
       
-        <li class="md-nav__item">
-  <a href="#prepare-for-pushing" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Prepare for pushing
-      
-    </span>
-  </a>
-  
-</li>
-      
     </ul>
   
 </nav>
@@ -626,10 +604,6 @@ git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> 
 <li>if your copy is the only one, for example a file you saved but did not push yet;</li>
 <li>if it cannot reach S3 to check, for example because the S3 keys are not set in this terminal (<code>No publicurl is configured for this remote</code>).</li>
 </ul>
-<h2 id="prepare-for-pushing">Prepare for pushing<a class="headerlink" href="#prepare-for-pushing" title="Permanent link">&para;</a></h2>
-<p>So that <code>datalad push --to origin</code> also uploads file content to S3 (this setting is local and is not copied by <code>install</code>):</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--publish-depends<span class="w"> </span>s3
-</code></pre></div>
 
 
 

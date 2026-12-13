@@ -583,7 +583,7 @@ datalad<span class="w"> </span>status
 <h2 id="push-and-open-a-pull-request">Push and open a pull request<a class="headerlink" href="#push-and-open-a-pull-request" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
 </code></pre></div>
-<p><code>origin</code> depends on <code>s3</code> (see <a href="../02_install/#prepare-for-pushing">Install</a>), so the <code>.avi</code> content is uploaded to S3 first, then the branch goes to GitHub.</p>
+<p><code>origin</code> depends on <code>s3</code> (see <a href="../01_setup/#add-github">Setup</a>), so the <code>.avi</code> content is uploaded to S3 first, then the branch goes to GitHub.</p>
 <p>Open a pull request from <code>bunny</code> to <code>master</code>. The <strong>Check file names</strong> action runs on it and fails:</p>
 <div class="highlight"><pre><span></span><code>FAIL big_buck_bunny_480p_stereo.avi: '.avi' videos are not allowed, use .mkv
 </code></pre></div>

@@ -547,9 +547,10 @@
 </ul>
 <h2 id="add-github">Add GitHub<a class="headerlink" href="#add-github" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>add<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop.git
-datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--publish-depends<span class="w"> </span>s3
+datalad<span class="w"> </span>configuration<span class="w"> </span>--scope<span class="w"> </span>branch<span class="w"> </span><span class="nb">set</span><span class="w"> </span>remote.origin.datalad-publish-depends<span class="o">=</span>s3
 </code></pre></div>
-<p><code>--publish-depends s3</code>: every <code>datalad push --to origin</code> first uploads the file content to S3, then pushes the history to GitHub.</p>
+<p><code>origin</code> now depends on <code>s3</code>: every <code>datalad push --to origin</code> first uploads the file content to S3, then pushes the history to GitHub.</p>
+<p><code>--scope branch</code> stores the setting in <code>.datalad/config</code>, a file of the dataset, and DataLad commits it. Everyone who clones the dataset gets it, so nobody has to configure it again. Without <code>--scope branch</code> (or with <code>datalad siblings configure -s origin --publish-depends s3</code>), it would only be in your own <code>.git/config</code>, which is never copied by <code>clone</code>.</p>
 <h2 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
 </code></pre></div>
