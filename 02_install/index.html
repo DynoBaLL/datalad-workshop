@@ -345,6 +345,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#approve-the-special-remotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approve the special remotes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#get-a-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -515,6 +526,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#approve-the-special-remotes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Approve the special remotes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#get-a-file" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -574,12 +596,27 @@
 <div class="highlight"><pre><span></span><code>ls
 datalad<span class="w"> </span>siblings
 </code></pre></div>
-<p>You should see two siblings:</p>
+<p>You should see these siblings:</p>
 <ul>
 <li><code>origin</code>: GitHub, stores the history.</li>
 <li><code>s3</code>: the S3 storage, stores the movie content. It was enabled automatically.</li>
+<li><code>datalad-archives</code> (on some branches): DataLad's own remote for files extracted from a zip, used in step 4. It was also enabled automatically.</li>
 </ul>
 <p>On Windows you are on a branch called <code>adjusted/master(unlocked)</code>. This is normal: Windows has no symlinks, so git-annex works on an "unlocked" copy of <code>master</code>.</p>
+<h2 id="approve-the-special-remotes">Approve the special remotes<a class="headerlink" href="#approve-the-special-remotes" title="Permanent link">&para;</a></h2>
+<p>Since version 10.20261026, git-annex refuses to send any file until you approve each special remote that was enabled automatically. Without this step, your first <code>datalad push</code> fails with <code>Write prevented due to an unverified special remote</code>. Check your version with <code>git annex version</code>.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>verifyremote<span class="w"> </span>s3
+</code></pre></div>
+<p>It prints the configuration of the remote. Check that it shows <code>host=datalad.s3.unige.ch</code> and <code>bucket=public</code>, then run the <code>--safe</code> command it prints, for example:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>verifyremote<span class="w"> </span>s3<span class="w"> </span>--safe<span class="w"> </span><span class="m">1</span>
+</code></pre></div>
+<p>If <code>datalad-archives</code> is listed, approve it the same way. Its configuration only shows <code>externaltype=datalad-archives</code>: it reads files from archives inside the dataset and sends nothing to a server.</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>verifyremote<span class="w"> </span>datalad-archives
+</code></pre></div>
+<div class="admonition note">
+<p class="admonition-title">Why this check exists</p>
+<p>A special remote is configured by whoever created the dataset. The check makes sure your data cannot be sent to a location you did not expect.</p>
+</div>
 <h2 id="get-a-file">Get a file<a class="headerlink" href="#get-a-file" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>get<span class="w"> </span>Sintel.2010.1080p.mkv
 </code></pre></div>
