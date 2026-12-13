@@ -31,38 +31,10 @@ datalad siblings configure -s origin --publish-depends s3
 
 `--publish-depends s3`: every `datalad push --to origin` first uploads the file content to S3, then pushes the history to GitHub.
 
-## Add the conversion script
-
-Copy `convert_to_mkv.py` into a `code/` folder and save it:
-
-```bash
-datalad save -m "Add code/convert_to_mkv.py: avi to mkv without re-encoding" code/convert_to_mkv.py
-```
-
-It is a text file, so it goes to git (`text2git`). Participants call it with `datalad run` (page 4).
-
-## Add the `sourcedata` subdataset
-
-Create an empty repository `datalad-workshop-sourcedata` on GitHub first (no README, no license), then:
-
-```bash
-datalad create -d . sourcedata
-datalad siblings add -d sourcedata -s origin --url https://github.com/DynoBaLL/datalad-workshop-sourcedata.git
-datalad subdatasets --set-property url https://github.com/DynoBaLL/datalad-workshop-sourcedata.git sourcedata
-```
-
-- `create -d .`: creates `sourcedata` as a new dataset and registers it in the main dataset (`.`).
-- `siblings add -d sourcedata`: the subdataset gets its own GitHub repository.
-- `--set-property url`: the URL in `.gitmodules` is where clones install the subdataset from. The default, `./sourcedata`, only works next to the original. DataLad commits the change itself.
-
-The subdataset needs no S3: its files are added with `datalad download-url`, so their content can always be downloaded again from the web.
-
 ## Publish
 
 ```bash
-datalad push --to origin -r
+datalad push --to origin
 ```
 
-`-r` pushes the subdataset to its own repository, then the main dataset.
-
-On GitHub, set **master** as the default branch of **both** repositories (Settings → General → Default branch). For `datalad-workshop-sourcedata` it is easy to miss: GitHub picks the first branch pushed, which can be `git-annex`.
+On GitHub, set **master** as the default branch (Settings → General → Default branch).
