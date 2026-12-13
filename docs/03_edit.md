@@ -45,7 +45,10 @@ Nothing left to save. The `.avi` is a binary file, so it went to git-annex, not 
 git annex whereis big_buck_bunny_480p_stereo.avi
 ```
 
-For now it is only `[here]`: the content is on your computer only.
+`[here]` is your copy: until you push, the content is on your computer only.
+
+!!! note "Other locations in the list?"
+    You may also see `[s3]` and `[datalad-archives]`. git-annex tracks *content*, not file names, and this exact file was already added to the dataset on another branch (`bunny-run`, page 4), downloaded with DataLad and uploaded to S3. git-annex knows where that content is stored, whatever the file is called. Your commit itself records nothing about where the file comes from.
 
 ## Push and open a pull request
 
@@ -67,7 +70,7 @@ The dataset only accepts `.mkv` movies named `<Title>.<Year>.<Resolution>.mkv`.
 
 The file is versioned and stored, but the dataset knows nothing else about it:
 
-- **Where does it come from?** `git annex whereis` lists only your copy and S3. Nothing says it was downloaded from blender.org, or which file of the zip it is. If the S3 copy is lost, nobody knows where to get it again.
+- **Where does it come from?** The commit records only the file. Nothing says it was downloaded from blender.org, or which file of the zip it is. If no other copy existed, nobody would know where to get it again.
 - **How do we fix the name?** We could convert it with ffmpeg by hand and save the `.mkv`. The dataset would then contain a `.mkv` without any record of how it was made, or from what.
 - **Original or derived?** The original `.avi` and the converted `.mkv` would sit side by side, with nothing to tell them apart.
 
