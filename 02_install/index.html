@@ -356,6 +356,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#drop-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drop a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prepare-for-pushing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -526,6 +537,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#drop-a-file" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Drop a file
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#prepare-for-pushing" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -583,10 +605,27 @@ datalad<span class="w"> </span>siblings
 <h2 id="get-a-file">Get a file<a class="headerlink" href="#get-a-file" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>get<span class="w"> </span>Sintel.2010.1080p.mkv
 </code></pre></div>
-<p>The content is downloaded from S3. To free the space again:</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>drop<span class="w"> </span>Sintel.2010.1080p.mkv
+<p>The content is downloaded from S3. <code>whereis</code> now lists your copy too:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>Sintel.2010.1080p.mkv
 </code></pre></div>
-<p><code>drop</code> only removes your local copy. It refuses if no other copy exists.</p>
+<div class="highlight"><pre><span></span><code>whereis Sintel.2010.1080p.mkv (2 copies)
+    ... -- &lt;you&gt;@&lt;your computer&gt;:... [here]
+    ... -- [s3]
+</code></pre></div>
+<h2 id="drop-a-file">Drop a file<a class="headerlink" href="#drop-a-file" title="Permanent link">&para;</a></h2>
+<p>Once you do not need the content any more, free the space:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>drop<span class="w"> </span>Sintel.2010.1080p.mkv
+git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>Sintel.2010.1080p.mkv
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>whereis Sintel.2010.1080p.mkv (1 copy)
+    ... -- [s3]
+</code></pre></div>
+<p><code>drop</code> only removes your local copy: the file stays in the dataset (<code>ls</code> still shows it), its history is untouched, and <code>datalad get</code> brings it back at any time.</p>
+<p>Before dropping, DataLad checks that another copy really exists. It refuses:</p>
+<ul>
+<li>if your copy is the only one, for example a file you saved but did not push yet;</li>
+<li>if it cannot reach S3 to check, for example because the S3 keys are not set in this terminal (<code>No publicurl is configured for this remote</code>).</li>
+</ul>
 <h2 id="prepare-for-pushing">Prepare for pushing<a class="headerlink" href="#prepare-for-pushing" title="Permanent link">&para;</a></h2>
 <p>So that <code>datalad push --to origin</code> also uploads file content to S3 (this setting is local and is not copied by <code>install</code>):</p>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--publish-depends<span class="w"> </span>s3
