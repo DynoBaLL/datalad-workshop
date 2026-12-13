@@ -765,6 +765,22 @@ Use it to check that a result is reproducible, or to regenerate the output after
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
 </code></pre></div>
 <p><code>origin</code> depends on <code>s3</code> (see <a href="../02_install/#prepare-for-pushing">Install</a>), so the content of the <code>.avi</code> and the <code>.mkv</code> is uploaded to S3 first, then the branch goes to GitHub.</p>
+<p>The <code>.avi</code> now has three locations:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>sourcedata/big_buck_bunny_480p_stereo.avi
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>whereis sourcedata/big_buck_bunny_480p_stereo.avi (3 copies)
+    ... -- &lt;you&gt;@&lt;your computer&gt;:... [here]
+    ... -- [datalad-archives]
+    ... -- [s3]
+
+  datalad-archives: dl+archive:MD5E-s156506238--....avi.zip#path=big_buck_bunny_480p_stereo.avi&amp;size=156506028
+</code></pre></div>
+<ul>
+<li><code>[here]</code>: your copy.</li>
+<li><code>[datalad-archives]</code>: inside the zip on blender.org.</li>
+<li><code>[s3]</code>: the copy you just uploaded.</li>
+</ul>
+<p><code>datalad get</code> tries them one after the other: if blender.org is down, or the file is removed from it one day, the <code>.avi</code> still comes from S3.</p>
 <p>Open a pull request from <code>bunny-run</code> to <code>master</code>. This time <strong>Check file names</strong> passes: the new movie is <code>Big.Buck.Bunny.2008.480p.mkv</code>, and files inside <code>sourcedata/</code> are not checked.</p>
 <h2 id="compared-to-bunny">Compared to <code>bunny</code><a class="headerlink" href="#compared-to-bunny" title="Permanent link">&para;</a></h2>
 <table>
