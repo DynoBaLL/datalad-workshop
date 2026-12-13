@@ -1,1 +1,2 @@
+c04eb54b-4b4e-5755-8436-866b043170fa autoenable=true encryption=none externaltype=datalad-archives name=datalad-archives type=external timestamp=1797160363s
 c8ca6704-d95f-4ada-9f01-6d7c1c56d7b0 autoenable=true bucket=public datacenter=US encryption=none host=datalad.s3.unige.ch name=s3 port=443 protocol=https storageclass=STANDARD type=S3 timestamp=1796903057s
