@@ -179,6 +179,27 @@ datalad push --to origin
 
 `origin` depends on `s3` (see [Install](02_install.md#prepare-for-pushing)), so the content of the `.avi` and the `.mkv` is uploaded to S3 first, then the branch goes to GitHub.
 
+The `.avi` now has three locations:
+
+```bash
+git annex whereis sourcedata/big_buck_bunny_480p_stereo.avi
+```
+
+```
+whereis sourcedata/big_buck_bunny_480p_stereo.avi (3 copies)
+    ... -- <you>@<your computer>:... [here]
+    ... -- [datalad-archives]
+    ... -- [s3]
+
+  datalad-archives: dl+archive:MD5E-s156506238--....avi.zip#path=big_buck_bunny_480p_stereo.avi&size=156506028
+```
+
+- `[here]`: your copy.
+- `[datalad-archives]`: inside the zip on blender.org.
+- `[s3]`: the copy you just uploaded.
+
+`datalad get` tries them one after the other: if blender.org is down, or the file is removed from it one day, the `.avi` still comes from S3.
+
 Open a pull request from `bunny-run` to `master`. This time **Check file names** passes: the new movie is `Big.Buck.Bunny.2008.480p.mkv`, and files inside `sourcedata/` are not checked.
 
 ## Compared to `bunny`
