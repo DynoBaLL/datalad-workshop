@@ -294,7 +294,7 @@
   <span class="md-ellipsis">
     
   
-    Edit
+    Add a file by hand
   
 
     
@@ -321,7 +321,7 @@
   <span class="md-ellipsis">
     
   
-    Run
+    Add it the DataLad way
   
 
     
@@ -371,11 +371,39 @@
 
 <h1 id="datalad-workshop">DataLad Workshop<a class="headerlink" href="#datalad-workshop" title="Permanent link">&para;</a></h1>
 <p>Hands-on introduction to DataLad on a small movie dataset.</p>
+<p>The repository has three branches. Each page explains how one of them was built, so you can repeat the process on your own data:</p>
+<table>
+<thead>
+<tr>
+<th>Branch</th>
+<th>Content</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/DynoBaLL/datalad-workshop/tree/master"><code>master</code></a></td>
+<td>The dataset: Sintel and its subtitles, stored on S3</td>
+<td><a href="01_setup/">1. Setup</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/DynoBaLL/datalad-workshop/tree/bunny"><code>bunny</code></a></td>
+<td>Big Buck Bunny added by hand</td>
+<td><a href="03_edit/">3. Add a file by hand</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/DynoBaLL/datalad-workshop/tree/bunny-run"><code>bunny-run</code></a></td>
+<td>Big Buck Bunny added the DataLad way: downloaded into a subdataset, converted with <code>datalad run</code></td>
+<td><a href="04_run/">4. Add it the DataLad way</a></td>
+</tr>
+</tbody>
+</table>
+<p>Start with <a href="02_install/">2. Install the dataset</a> to get a copy to work on.</p>
 <ol>
 <li><a href="01_setup/">Setup</a></li>
 <li><a href="02_install/">Install the dataset</a></li>
-<li><a href="03_edit/">Add a file</a></li>
-<li><a href="04_run/">Convert with <code>datalad run</code></a></li>
+<li><a href="03_edit/">Add a file by hand</a></li>
+<li><a href="04_run/">Add it the DataLad way</a></li>
 </ol>
 
 
