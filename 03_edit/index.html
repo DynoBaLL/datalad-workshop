@@ -544,9 +544,19 @@ git<span class="w"> </span>-C<span class="w"> </span>sourcedata<span class="w"> 
 </code></pre></div>
 <p>Giving <code>master</code> explicitly matters on Windows: it starts the branch from <code>master</code>, not from the internal <code>adjusted/master(unlocked)</code> branch.</p>
 <h2 id="download-the-movie">Download the movie<a class="headerlink" href="#download-the-movie" title="Permanent link">&para;</a></h2>
-<div class="admonition warning">
-<p class="admonition-title">Windows: 7-Zip required</p>
-<p><code>--archive</code> unpacks with 7-Zip. Without <code>7z</code> on your PATH, DataLad fails with <code>a bytes-like object is required, not 'str'</code>. See <a href="../02_install/#windows-install-7-zip">Install</a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Windows: install 7-Zip first</p>
+<p>DataLad unpacks archives with 7-Zip. Without it, <code>datalad download-url --archive</code> (below) and getting a file extracted from an archive (<code>datalad get</code>, <code>datalad run</code>, <code>datalad rerun</code> on page 4) fail on Windows with <code>a bytes-like object is required, not 'str'</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="n">7zip</span><span class="p">.</span><span class="n">7zip</span>
+</code></pre></div>
+<p>Then put it on the PATH of your workshop terminal (again in every new terminal, or add <code>C:\Program Files\7-Zip</code> to your PATH in the Windows settings):</p>
+<p><strong>PowerShell</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:Path</span> <span class="p">=</span> <span class="s2">"C:\Program Files\7-Zip;$env:Path"</span>
+</code></pre></div>
+<p><strong>Git Bash</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/c/Program Files/7-Zip:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre></div>
+<p><code>7z</code> should now print its version.</p>
 </div>
 <p>Go into the subdataset and download the archive:</p>
 <div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>sourcedata
