@@ -30,8 +30,28 @@ Giving `master` explicitly matters on Windows: it starts the branch from `master
 
 ## Download the movie
 
-!!! warning "Windows: 7-Zip required"
-    `--archive` unpacks with 7-Zip. Without `7z` on your PATH, DataLad fails with `a bytes-like object is required, not 'str'`. See [Install](02_install.md#windows-install-7-zip).
+!!! note "Windows: install 7-Zip first"
+    DataLad unpacks archives with 7-Zip. Without it, `datalad download-url --archive` (below) and getting a file extracted from an archive (`datalad get`, `datalad run`, `datalad rerun` on page 4) fail on Windows with `a bytes-like object is required, not 'str'`.
+
+    ```powershell
+    winget install 7zip.7zip
+    ```
+
+    Then put it on the PATH of your workshop terminal (again in every new terminal, or add `C:\Program Files\7-Zip` to your PATH in the Windows settings):
+
+    **PowerShell**
+
+    ```powershell
+    $env:Path = "C:\Program Files\7-Zip;$env:Path"
+    ```
+
+    **Git Bash**
+
+    ```bash
+    export PATH="/c/Program Files/7-Zip:$PATH"
+    ```
+
+    `7z` should now print its version.
 
 Go into the subdataset and download the archive:
 

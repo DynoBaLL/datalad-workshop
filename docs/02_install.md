@@ -20,30 +20,6 @@ $env:AWS_ACCESS_KEY_ID = "d29ya3Nob3BfdXNlcg=="
 $env:AWS_SECRET_ACCESS_KEY = "6d6d2d9ad228f3322f29089e64ef9359"
 ```
 
-## Windows: install 7-Zip
-
-DataLad unpacks archives with 7-Zip. Without it, `datalad download-url --archive` (page 3) and getting a file extracted from an archive fail on Windows with `a bytes-like object is required, not 'str'`.
-
-```powershell
-winget install 7zip.7zip
-```
-
-Then put it on the PATH of your workshop terminal (again in every new terminal, or add `C:\Program Files\7-Zip` to your PATH in the Windows settings):
-
-**PowerShell**
-
-```powershell
-$env:Path = "C:\Program Files\7-Zip;$env:Path"
-```
-
-**Git Bash**
-
-```bash
-export PATH="/c/Program Files/7-Zip:$PATH"
-```
-
-`7z` should now print its version.
-
 ## Install
 
 ```bash
