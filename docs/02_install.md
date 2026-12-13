@@ -81,11 +81,3 @@ Before dropping, DataLad checks that another copy really exists. It refuses:
 
 - if your copy is the only one, for example a file you saved but did not push yet;
 - if it cannot reach S3 to check, for example because the S3 keys are not set in this terminal (`No publicurl is configured for this remote`).
-
-## Prepare for pushing
-
-So that `datalad push --to origin` also uploads file content to S3 (this setting is local and is not copied by `install`):
-
-```bash
-datalad siblings configure -s origin --publish-depends s3
-```

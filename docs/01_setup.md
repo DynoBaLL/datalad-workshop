@@ -24,10 +24,12 @@ git annex initremote s3 type=S3 encryption=none bucket=public host=datalad.s3.un
 
 ```bash
 datalad siblings add -s origin --url https://github.com/DynoBaLL/datalad-workshop.git
-datalad siblings configure -s origin --publish-depends s3
+datalad configuration --scope branch set remote.origin.datalad-publish-depends=s3
 ```
 
-`--publish-depends s3`: every `datalad push --to origin` first uploads the file content to S3, then pushes the history to GitHub.
+`origin` now depends on `s3`: every `datalad push --to origin` first uploads the file content to S3, then pushes the history to GitHub.
+
+`--scope branch` stores the setting in `.datalad/config`, a file of the dataset, and DataLad commits it. Everyone who clones the dataset gets it, so nobody has to configure it again. Without `--scope branch` (or with `datalad siblings configure -s origin --publish-depends s3`), it would only be in your own `.git/config`, which is never copied by `clone`.
 
 ## Publish
 

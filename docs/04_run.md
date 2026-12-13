@@ -177,7 +177,7 @@ action summary:
 datalad push --to origin
 ```
 
-`origin` depends on `s3` (see [Install](02_install.md#prepare-for-pushing)), so the content of the `.avi` and the `.mkv` is uploaded to S3 first, then the branch goes to GitHub.
+`origin` depends on `s3` (see [Setup](01_setup.md#add-github)), so the content of the `.avi` and the `.mkv` is uploaded to S3 first, then the branch goes to GitHub.
 
 The `.avi` now has three locations:
 

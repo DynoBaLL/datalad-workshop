@@ -53,7 +53,7 @@ For now it is only `[here]`: the content is on your computer only.
 datalad push --to origin
 ```
 
-`origin` depends on `s3` (see [Install](02_install.md#prepare-for-pushing)), so the `.avi` content is uploaded to S3 first, then the branch goes to GitHub.
+`origin` depends on `s3` (see [Setup](01_setup.md#add-github)), so the `.avi` content is uploaded to S3 first, then the branch goes to GitHub.
 
 Open a pull request from `bunny` to `master`. The **Check file names** action runs on it and fails:
 
