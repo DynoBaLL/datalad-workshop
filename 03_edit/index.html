@@ -579,7 +579,11 @@ datalad<span class="w"> </span>status
 <p>Nothing left to save. The <code>.avi</code> is a binary file, so it went to git-annex, not git:</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>big_buck_bunny_480p_stereo.avi
 </code></pre></div>
-<p>For now it is only <code>[here]</code>: the content is on your computer only.</p>
+<p><code>[here]</code> is your copy: until you push, the content is on your computer only.</p>
+<div class="admonition note">
+<p class="admonition-title">Other locations in the list?</p>
+<p>You may also see <code>[s3]</code> and <code>[datalad-archives]</code>. git-annex tracks <em>content</em>, not file names, and this exact file was already added to the dataset on another branch (<code>bunny-run</code>, page 4), downloaded with DataLad and uploaded to S3. git-annex knows where that content is stored, whatever the file is called. Your commit itself records nothing about where the file comes from.</p>
+</div>
 <h2 id="push-and-open-a-pull-request">Push and open a pull request<a class="headerlink" href="#push-and-open-a-pull-request" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
 </code></pre></div>
@@ -591,7 +595,7 @@ datalad<span class="w"> </span>status
 <h2 id="what-is-missing">What is missing<a class="headerlink" href="#what-is-missing" title="Permanent link">&para;</a></h2>
 <p>The file is versioned and stored, but the dataset knows nothing else about it:</p>
 <ul>
-<li><strong>Where does it come from?</strong> <code>git annex whereis</code> lists only your copy and S3. Nothing says it was downloaded from blender.org, or which file of the zip it is. If the S3 copy is lost, nobody knows where to get it again.</li>
+<li><strong>Where does it come from?</strong> The commit records only the file. Nothing says it was downloaded from blender.org, or which file of the zip it is. If no other copy existed, nobody would know where to get it again.</li>
 <li><strong>How do we fix the name?</strong> We could convert it with ffmpeg by hand and save the <code>.mkv</code>. The dataset would then contain a <code>.mkv</code> without any record of how it was made, or from what.</li>
 <li><strong>Original or derived?</strong> The original <code>.avi</code> and the converted <code>.mkv</code> would sit side by side, with nothing to tell them apart.</li>
 </ul>
