@@ -49,13 +49,38 @@ On Windows you are on a branch called `adjusted/master(unlocked)`. This is norma
 datalad get Sintel.2010.1080p.mkv
 ```
 
-The content is downloaded from S3. To free the space again:
+The content is downloaded from S3. `whereis` now lists your copy too:
+
+```bash
+git annex whereis Sintel.2010.1080p.mkv
+```
+
+```
+whereis Sintel.2010.1080p.mkv (2 copies)
+    ... -- <you>@<your computer>:... [here]
+    ... -- [s3]
+```
+
+## Drop a file
+
+Once you do not need the content any more, free the space:
 
 ```bash
 datalad drop Sintel.2010.1080p.mkv
+git annex whereis Sintel.2010.1080p.mkv
 ```
 
-`drop` only removes your local copy. It refuses if no other copy exists.
+```
+whereis Sintel.2010.1080p.mkv (1 copy)
+    ... -- [s3]
+```
+
+`drop` only removes your local copy: the file stays in the dataset (`ls` still shows it), its history is untouched, and `datalad get` brings it back at any time.
+
+Before dropping, DataLad checks that another copy really exists. It refuses:
+
+- if your copy is the only one, for example a file you saved but did not push yet;
+- if it cannot reach S3 to check, for example because the S3 keys are not set in this terminal (`No publicurl is configured for this remote`).
 
 ## Prepare for pushing
 
