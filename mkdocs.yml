@@ -1,8 +1,10 @@
 site_name: DataLad Workshop
+site_url: https://dynoball.github.io/datalad-workshop/
 docs_dir: docs
 theme:
   name: material
 nav:
+  - Home: index.md
   - Setup: 01_setup.md
   - Install: 02_install.md
   - Edit: 03_edit.md
