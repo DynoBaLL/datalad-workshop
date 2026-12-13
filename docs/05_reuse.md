@@ -103,6 +103,8 @@ The movies are not needed any more: drop them to free the space. The result stay
 datalad drop inputs/movies/Sintel.2010.1080p.mkv
 ```
 
+`drop` first checks that S3 still has a copy, so the S3 keys from [Install](02_install.md#s3-credentials) must be set in this terminal too. Without them it refuses with `No publicurl is configured for this remote`.
+
 ## Reproduce with `datalad rerun`
 
 ```bash
