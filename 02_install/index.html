@@ -323,6 +323,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows-install-7-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows: install 7-Zip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -466,6 +477,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#windows-install-7-zip" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Windows: install 7-Zip
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#install" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -526,44 +548,57 @@
 
 
 
-<h1 id="2-install-the-dataset">2. Install the dataset</h1>
-<h2 id="s3-credentials">S3 credentials</h2>
+<h1 id="2-install-the-dataset">2. Install the dataset<a class="headerlink" href="#2-install-the-dataset" title="Permanent link">&para;</a></h1>
+<h2 id="s3-credentials">S3 credentials<a class="headerlink" href="#s3-credentials" title="Permanent link">&para;</a></h2>
 <p>The workshop uses a temporary demo account. It is deleted after the workshop.</p>
 <p>git-annex reads the keys from environment variables. Set them in the terminal you use for the workshop (you need to do this again in every new terminal).</p>
 <p><strong>Linux / macOS / Git Bash</strong></p>
-<pre><code class="language-bash">export AWS_ACCESS_KEY_ID=&quot;d29ya3Nob3BfdXNlcg==&quot;
-export AWS_SECRET_ACCESS_KEY=&quot;6d6d2d9ad228f3322f29089e64ef9359&quot;
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">AWS_ACCESS_KEY_ID</span><span class="o">=</span><span class="s2">"d29ya3Nob3BfdXNlcg=="</span>
+<span class="nb">export</span><span class="w"> </span><span class="nv">AWS_SECRET_ACCESS_KEY</span><span class="o">=</span><span class="s2">"6d6d2d9ad228f3322f29089e64ef9359"</span>
+</code></pre></div>
 <p><strong>Windows PowerShell</strong></p>
-<pre><code class="language-powershell">$env:AWS_ACCESS_KEY_ID = &quot;d29ya3Nob3BfdXNlcg==&quot;
-$env:AWS_SECRET_ACCESS_KEY = &quot;6d6d2d9ad228f3322f29089e64ef9359&quot;
-</code></pre>
-<h2 id="install">Install</h2>
-<pre><code class="language-bash">datalad install -s https://github.com/DynoBaLL/datalad-workshop
-cd datalad-workshop
-</code></pre>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:AWS_ACCESS_KEY_ID</span> <span class="p">=</span> <span class="s2">"d29ya3Nob3BfdXNlcg=="</span>
+<span class="nv">$env:AWS_SECRET_ACCESS_KEY</span> <span class="p">=</span> <span class="s2">"6d6d2d9ad228f3322f29089e64ef9359"</span>
+</code></pre></div>
+<h2 id="windows-install-7-zip">Windows: install 7-Zip<a class="headerlink" href="#windows-install-7-zip" title="Permanent link">&para;</a></h2>
+<p>DataLad unpacks archives with 7-Zip. Without it, <code>datalad download-url --archive</code> (page 3) and getting a file extracted from an archive fail on Windows with <code>a bytes-like object is required, not 'str'</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="n">winget</span> <span class="n">install</span> <span class="n">7zip</span><span class="p">.</span><span class="n">7zip</span>
+</code></pre></div>
+<p>Then put it on the PATH of your workshop terminal (again in every new terminal, or add <code>C:\Program Files\7-Zip</code> to your PATH in the Windows settings):</p>
+<p><strong>PowerShell</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nv">$env:Path</span> <span class="p">=</span> <span class="s2">"C:\Program Files\7-Zip;$env:Path"</span>
+</code></pre></div>
+<p><strong>Git Bash</strong></p>
+<div class="highlight"><pre><span></span><code><span class="nb">export</span><span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"/c/Program Files/7-Zip:</span><span class="nv">$PATH</span><span class="s2">"</span>
+</code></pre></div>
+<p><code>7z</code> should now print its version.</p>
+<h2 id="install">Install<a class="headerlink" href="#install" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>install<span class="w"> </span>-s<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop
+<span class="nb">cd</span><span class="w"> </span>datalad-workshop
+</code></pre></div>
 <p>Only the history and small text files are downloaded. The movies are not: they stay on S3 until you ask for them.</p>
-<h2 id="look-around">Look around</h2>
-<pre><code class="language-bash">ls
-datalad siblings
-</code></pre>
+<h2 id="look-around">Look around<a class="headerlink" href="#look-around" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>ls
+datalad<span class="w"> </span>siblings
+</code></pre></div>
 <p>You should see two siblings:</p>
 <ul>
 <li><code>origin</code>: GitHub, stores the history.</li>
 <li><code>s3</code>: the S3 storage, stores the movie content. It was enabled automatically.</li>
 </ul>
+<p><code>sourcedata/</code> is empty: it is a subdataset (a dataset inside the dataset), installed only when needed. More on it in <a href="../03_edit/">Add a file</a>.</p>
 <p>On Windows you are on a branch called <code>adjusted/master(unlocked)</code>. This is normal: Windows has no symlinks, so git-annex works on an "unlocked" copy of <code>master</code>.</p>
-<h2 id="get-a-file">Get a file</h2>
-<pre><code class="language-bash">datalad get Sintel.2010.1080p.mkv
-</code></pre>
+<h2 id="get-a-file">Get a file<a class="headerlink" href="#get-a-file" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>get<span class="w"> </span>Sintel.2010.1080p.mkv
+</code></pre></div>
 <p>The content is downloaded from S3. To free the space again:</p>
-<pre><code class="language-bash">datalad drop Sintel.2010.1080p.mkv
-</code></pre>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>drop<span class="w"> </span>Sintel.2010.1080p.mkv
+</code></pre></div>
 <p><code>drop</code> only removes your local copy. It refuses if no other copy exists.</p>
-<h2 id="prepare-for-pushing">Prepare for pushing</h2>
+<h2 id="prepare-for-pushing">Prepare for pushing<a class="headerlink" href="#prepare-for-pushing" title="Permanent link">&para;</a></h2>
 <p>So that <code>datalad push --to origin</code> also uploads file content to S3 (this setting is local and is not copied by <code>install</code>):</p>
-<pre><code class="language-bash">datalad siblings configure -s origin --publish-depends s3
-</code></pre>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--publish-depends<span class="w"> </span>s3
+</code></pre></div>
 
 
 

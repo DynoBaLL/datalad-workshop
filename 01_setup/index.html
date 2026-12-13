@@ -318,6 +318,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#add-the-conversion-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the conversion script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-sourcedata-subdataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the sourcedata subdataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -477,6 +499,28 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#add-the-conversion-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the conversion script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-sourcedata-subdataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the sourcedata subdataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#publish" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -504,30 +548,48 @@
 
 
 
-<h1 id="1-setup-instructor-only">1. Setup (instructor only)</h1>
+<h1 id="1-setup-instructor-only">1. Setup (instructor only)<a class="headerlink" href="#1-setup-instructor-only" title="Permanent link">&para;</a></h1>
 <p>This creates the workshop dataset once. Participants skip this page and start at <code>02_install.md</code>.</p>
 <p>Set the S3 credentials first (see <code>02_install.md</code>): <code>initremote</code> needs them.</p>
-<h2 id="create-the-dataset">Create the dataset</h2>
-<pre><code class="language-bash">datalad create -c text2git datalad-workshop
-cd datalad-workshop
-</code></pre>
+<h2 id="create-the-dataset">Create the dataset<a class="headerlink" href="#create-the-dataset" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>create<span class="w"> </span>-c<span class="w"> </span>text2git<span class="w"> </span>datalad-workshop
+<span class="nb">cd</span><span class="w"> </span>datalad-workshop
+</code></pre></div>
 <p><code>-c text2git</code>: text files (code, docs, subtitles) go to git, binary files (movies) go to git-annex.</p>
-<h2 id="add-the-s3-storage">Add the S3 storage</h2>
-<pre><code class="language-bash">git annex initremote s3 type=S3 encryption=none bucket=public host=datalad.s3.unige.ch port=443 protocol=https autoenable=true
-</code></pre>
+<h2 id="add-the-s3-storage">Add the S3 storage<a class="headerlink" href="#add-the-s3-storage" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>initremote<span class="w"> </span>s3<span class="w"> </span><span class="nv">type</span><span class="o">=</span>S3<span class="w"> </span><span class="nv">encryption</span><span class="o">=</span>none<span class="w"> </span><span class="nv">bucket</span><span class="o">=</span>public<span class="w"> </span><span class="nv">host</span><span class="o">=</span>datalad.s3.unige.ch<span class="w"> </span><span class="nv">port</span><span class="o">=</span><span class="m">443</span><span class="w"> </span><span class="nv">protocol</span><span class="o">=</span>https<span class="w"> </span><span class="nv">autoenable</span><span class="o">=</span><span class="nb">true</span>
+</code></pre></div>
 <ul>
 <li><code>bucket=public</code> + <code>host=datalad.s3.unige.ch</code>: the bucket <code>public</code> on the <code>datalad</code> tenant (<code>https://public.datalad.s3.unige.ch</code>).</li>
 <li><code>autoenable=true</code>: anyone who clones the dataset gets this remote automatically.</li>
 </ul>
-<h2 id="add-github">Add GitHub</h2>
-<pre><code class="language-bash">datalad siblings add -s origin --url https://github.com/DynoBaLL/datalad-workshop.git
-datalad siblings configure -s origin --publish-depends s3
-</code></pre>
+<h2 id="add-github">Add GitHub<a class="headerlink" href="#add-github" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>add<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop.git
+datalad<span class="w"> </span>siblings<span class="w"> </span>configure<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--publish-depends<span class="w"> </span>s3
+</code></pre></div>
 <p><code>--publish-depends s3</code>: every <code>datalad push --to origin</code> first uploads the file content to S3, then pushes the history to GitHub.</p>
-<h2 id="publish">Publish</h2>
-<pre><code class="language-bash">datalad push --to origin
-</code></pre>
-<p>On GitHub, set <strong>master</strong> as the default branch (Settings → General → Default branch).</p>
+<h2 id="add-the-conversion-script">Add the conversion script<a class="headerlink" href="#add-the-conversion-script" title="Permanent link">&para;</a></h2>
+<p>Copy <code>convert_to_mkv.py</code> into a <code>code/</code> folder and save it:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>save<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add code/convert_to_mkv.py: avi to mkv without re-encoding"</span><span class="w"> </span>code/convert_to_mkv.py
+</code></pre></div>
+<p>It is a text file, so it goes to git (<code>text2git</code>). Participants call it with <code>datalad run</code> (page 4).</p>
+<h2 id="add-the-sourcedata-subdataset">Add the <code>sourcedata</code> subdataset<a class="headerlink" href="#add-the-sourcedata-subdataset" title="Permanent link">&para;</a></h2>
+<p>Create an empty repository <code>datalad-workshop-sourcedata</code> on GitHub first (no README, no license), then:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>create<span class="w"> </span>-d<span class="w"> </span>.<span class="w"> </span>sourcedata
+datalad<span class="w"> </span>siblings<span class="w"> </span>add<span class="w"> </span>-d<span class="w"> </span>sourcedata<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-sourcedata.git
+datalad<span class="w"> </span>subdatasets<span class="w"> </span>--set-property<span class="w"> </span>url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-sourcedata.git<span class="w"> </span>sourcedata
+</code></pre></div>
+<ul>
+<li><code>create -d .</code>: creates <code>sourcedata</code> as a new dataset and registers it in the main dataset (<code>.</code>).</li>
+<li><code>siblings add -d sourcedata</code>: the subdataset gets its own GitHub repository.</li>
+<li><code>--set-property url</code>: the URL in <code>.gitmodules</code> is where clones install the subdataset from. The default, <code>./sourcedata</code>, only works next to the original. DataLad commits the change itself.</li>
+</ul>
+<p>The subdataset needs no S3: its files are added with <code>datalad download-url</code>, so their content can always be downloaded again from the web.</p>
+<h2 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin<span class="w"> </span>-r
+</code></pre></div>
+<p><code>-r</code> pushes the subdataset to its own repository, then the main dataset.</p>
+<p>On GitHub, set <strong>master</strong> as the default branch of <strong>both</strong> repositories (Settings → General → Default branch). For <code>datalad-workshop-sourcedata</code> it is easy to miss: GitHub picks the first branch pushed, which can be <code>git-annex</code>.</p>
 
 
 

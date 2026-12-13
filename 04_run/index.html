@@ -364,6 +364,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-conversion-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The conversion script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#convert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -442,6 +453,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#the-conversion-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The conversion script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#convert" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -502,66 +524,83 @@
 
 
 
-<h1 id="4-convert-with-datalad-run">4. Convert with <code>datalad run</code></h1>
+<h1 id="4-convert-with-datalad-run">4. Convert with <code>datalad run</code><a class="headerlink" href="#4-convert-with-datalad-run" title="Permanent link">&para;</a></h1>
 <p>The dataset follows a naming convention, checked automatically on GitHub:</p>
-<pre><code>&lt;Title&gt;.&lt;Year&gt;.&lt;Resolution&gt;.mkv           Sintel.2010.1080p.mkv
+<div class="highlight"><pre><span></span><code>&lt;Title&gt;.&lt;Year&gt;.&lt;Resolution&gt;.mkv           Sintel.2010.1080p.mkv
 &lt;Title&gt;.&lt;Year&gt;.&lt;Resolution&gt;.&lt;lang&gt;.srt    Sintel.2010.1080p.fr.srt
-</code></pre>
+</code></pre></div>
 <p>We convert <code>sourcedata/big_buck_bunny_480p_stereo.avi</code> to <code>Big.Buck.Bunny.2008.480p.mkv</code>.
 <code>datalad run</code> runs the command and saves the result, recording in the commit the exact command, its inputs and its outputs.</p>
 <p>Requires <a href="https://ffmpeg.org/download.html">ffmpeg</a> (<code>ffmpeg -version</code> to check).</p>
-<h2 id="convert">Convert</h2>
-<pre><code class="language-bash">datalad run -m &quot;Convert Big Buck Bunny to mkv with the naming convention&quot; \
-  -i sourcedata/big_buck_bunny_480p_stereo.avi \
-  -o Big.Buck.Bunny.2008.480p.mkv \
-  &quot;ffmpeg -v error -y -i {inputs} -c copy -fflags +bitexact {outputs}&quot;
-</code></pre>
-<p>In PowerShell, replace the trailing <code>\</code> with a backtick <code>`</code>, or put everything on one line.</p>
+<h2 id="the-conversion-script">The conversion script<a class="headerlink" href="#the-conversion-script" title="Permanent link">&para;</a></h2>
+<p>The conversion is done by a script that is part of the dataset, <a href="https://github.com/DynoBaLL/datalad-workshop/blob/master/code/convert_to_mkv.py"><code>code/convert_to_mkv.py</code></a>. It runs:</p>
+<div class="highlight"><pre><span></span><code>ffmpeg -v error -y -i &lt;input&gt; -c copy -fflags +bitexact &lt;output.mkv&gt;
+</code></pre></div>
 <ul>
-<li><code>-i</code>: input. DataLad downloads it first (<code>datalad get</code>) if it is not present.</li>
-<li><code>-o</code>: output. DataLad unlocks it, so it can be overwritten, and saves it afterwards.</li>
-<li><code>{inputs}</code> / <code>{outputs}</code>: replaced by the paths given with <code>-i</code> / <code>-o</code>.</li>
 <li><code>-c copy</code>: only the container changes (avi → mkv). Nothing is re-encoded, so it takes seconds.</li>
 <li><code>-fflags +bitexact</code>: without it, ffmpeg writes a random ID into every mkv, so two identical runs give different files. With it, the same input always gives the same output, byte for byte.</li>
 </ul>
-<h2 id="look-at-the-provenance">Look at the provenance</h2>
-<pre><code class="language-bash">git log -2
-</code></pre>
+<p>Keeping the code in the dataset means the provenance record points to code that is versioned with the data: the commit says <em>which</em> version of the script made the file.</p>
+<h2 id="convert">Convert<a class="headerlink" href="#convert" title="Permanent link">&para;</a></h2>
+<p>From the main dataset (not from <code>sourcedata/</code>):</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>run<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Convert Big Buck Bunny to mkv with the naming convention"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-i<span class="w"> </span>sourcedata/big_buck_bunny_480p_stereo.avi<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>Big.Buck.Bunny.2008.480p.mkv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"python code/convert_to_mkv.py {inputs} {outputs}"</span>
+</code></pre></div>
+<p>In PowerShell, replace the trailing <code>\</code> with a backtick <code>`</code>, or put everything on one line.</p>
+<ul>
+<li><code>-i</code>: input. DataLad downloads it first (<code>datalad get</code>) if it is not present, even inside a subdataset.</li>
+<li><code>-o</code>: output. DataLad unlocks it, so it can be overwritten, and saves it afterwards.</li>
+<li><code>{inputs}</code> / <code>{outputs}</code>: replaced by the paths given with <code>-i</code> / <code>-o</code>.</li>
+</ul>
+<p><code>datalad run</code> refuses to start if the dataset has unsaved changes: <code>datalad status</code> must be clean.</p>
+<h2 id="look-at-the-provenance">Look at the provenance<a class="headerlink" href="#look-at-the-provenance" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>-2
+</code></pre></div>
 <p>The <code>[DATALAD RUNCMD]</code> commit contains the command as JSON:</p>
-<pre><code>[DATALAD RUNCMD] Convert Big Buck Bunny to mkv with the naming convention
+<div class="highlight"><pre><span></span><code>[DATALAD RUNCMD] Convert Big Buck Bunny to mkv with the naming convention
 === Do not change lines below ===
 {
- &quot;cmd&quot;: &quot;ffmpeg -v error -y -i {inputs} -c copy -fflags +bitexact {outputs}&quot;,
- &quot;exit&quot;: 0,
- &quot;inputs&quot;: [&quot;sourcedata/big_buck_bunny_480p_stereo.avi&quot;],
- &quot;outputs&quot;: [&quot;Big.Buck.Bunny.2008.480p.mkv&quot;],
+ "cmd": "python code/convert_to_mkv.py {inputs} {outputs}",
+ "exit": 0,
+ "inputs": ["sourcedata/big_buck_bunny_480p_stereo.avi"],
+ "outputs": ["Big.Buck.Bunny.2008.480p.mkv"],
  ...
 }
-</code></pre>
-<h2 id="reproduce-with-datalad-rerun">Reproduce with <code>datalad rerun</code></h2>
+</code></pre></div>
+<p>The full chain is now recorded: the <code>.mkv</code> was made by <code>code/convert_to_mkv.py</code> from the <code>.avi</code>, which was extracted from a zip, which was downloaded from blender.org.</p>
+<h2 id="reproduce-with-datalad-rerun">Reproduce with <code>datalad rerun</code><a class="headerlink" href="#reproduce-with-datalad-rerun" title="Permanent link">&para;</a></h2>
 <p><code>datalad rerun</code> reads that record, gets the inputs, and runs the same command again.
-Use it to check that a result is reproducible, or to regenerate the output after the input changed.</p>
-<pre><code class="language-bash">datalad rerun &lt;hash of the [DATALAD RUNCMD] commit&gt;
-</code></pre>
+Use it to check that a result is reproducible, or to regenerate the output after the input or the script changed.</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>rerun<span class="w"> </span>&lt;<span class="nb">hash</span><span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span><span class="o">[</span>DATALAD<span class="w"> </span>RUNCMD<span class="o">]</span><span class="w"> </span>commit&gt;
+</code></pre></div>
 <p>If the output is identical, there is nothing to save and no new commit is made:</p>
-<pre><code>action summary:
-  get (notneeded: 1)
+<div class="highlight"><pre><span></span><code>action summary:
+  get (notneeded: 3)
   run (ok: 1)
-  save (notneeded: 1)
-</code></pre>
+  save (notneeded: 2)
+</code></pre></div>
 <p><code>save (notneeded)</code> is the proof: the same input and command produced exactly the same file.</p>
-<blockquote>
-<p><strong>Windows:</strong> if the top commit in <code>git log</code> is <code>git-annex adjusted branch</code>, use the hash of the <code>[DATALAD RUNCMD]</code> commit below it: <code>datalad rerun HEAD</code> would report "No run commits found".</p>
-</blockquote>
-<h2 id="publish-and-open-a-pull-request">Publish and open a pull request</h2>
-<pre><code class="language-bash">datalad push --to origin
-</code></pre>
-<p><code>origin</code> depends on <code>s3</code> (see <code>02_install.md</code>), so the <code>.avi</code> and <code>.mkv</code> content is uploaded to S3 first, then your branch goes to GitHub. Check:</p>
-<pre><code class="language-bash">git annex whereis Big.Buck.Bunny.2008.480p.mkv
-</code></pre>
+<div class="admonition note">
+<p class="admonition-title">Windows</p>
+<p>If the top commit in <code>git log</code> is <code>git-annex adjusted branch</code>, use the hash of the <code>[DATALAD RUNCMD]</code> commit below it: <code>datalad rerun HEAD</code> would report "No run commits found".</p>
+</div>
+<h2 id="publish-and-open-a-pull-request">Publish and open a pull request<a class="headerlink" href="#publish-and-open-a-pull-request" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin<span class="w"> </span>-r
+</code></pre></div>
+<p><code>-r</code> (recursive) pushes the subdataset first, then the main dataset:</p>
+<ol>
+<li><code>sourcedata</code>: your branch goes to the <code>datalad-workshop-sourcedata</code> repository. Its <code>.avi</code> is not uploaded: it can always be downloaded again from blender.org.</li>
+<li>The main dataset: <code>origin</code> depends on <code>s3</code> (see <a href="../02_install/#prepare-for-pushing">Install</a>), so the <code>.mkv</code> content is uploaded to S3 first, then your branch goes to GitHub.</li>
+</ol>
+<p>The subdataset branch must be pushed: the main dataset only records its commit hash, and without that commit on GitHub nobody else could install your version of <code>sourcedata</code>.</p>
+<p>Check:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>Big.Buck.Bunny.2008.480p.mkv
+</code></pre></div>
 <p>It should now list <code>[s3]</code> too.</p>
 <p>Open the pull request on GitHub: https://github.com/DynoBaLL/datalad-workshop/compare/master...<yourname>-bunny</p>
-<p>It shows two commits: <code>Add bunny avi</code> and <code>[DATALAD RUNCMD] Convert ...</code>.
+<p>It shows your commits: <code>Add Big Buck Bunny avi to sourcedata</code> (the subdataset now points to a new commit) and <code>[DATALAD RUNCMD] Convert ...</code>.
 The <strong>Check file names</strong> action runs on it and should pass. Try renaming the mkv to something like <code>big_buck_bunny.mkv</code>, save, push, and watch it fail.</p>
 
 
