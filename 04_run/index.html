@@ -14,6 +14,8 @@
         <link rel="prev" href="../03_edit/">
       
       
+        <link rel="next" href="../05_reuse/">
+      
       
         
       
@@ -375,17 +377,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-the-sourcedata-subdataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create the sourcedata subdataset
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#add-the-conversion-script" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -404,23 +395,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Download the movie">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#record-the-new-version-in-the-main-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Record the new version in the main dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -493,6 +467,33 @@
   
 
     
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05_reuse/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reuse the dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
   </ul>
 </nav>
                   </div>
@@ -531,17 +532,6 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#create-the-sourcedata-subdataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Create the sourcedata subdataset
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
   <a href="#add-the-conversion-script" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -560,23 +550,6 @@
       
     </span>
   </a>
-  
-    <nav class="md-nav" aria-label="Download the movie">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#record-the-new-version-in-the-main-dataset" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Record the new version in the main dataset
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
   
 </li>
       
@@ -661,34 +634,26 @@
 <h1 id="4-add-it-the-datalad-way">4. Add it the DataLad way<a class="headerlink" href="#4-add-it-the-datalad-way" title="Permanent link">&para;</a></h1>
 <p>Branch: <a href="https://github.com/DynoBaLL/datalad-workshop/tree/bunny-run"><code>bunny-run</code></a></p>
 <p>We add Big Buck Bunny again, and this time the dataset records everything: where the movie comes from, and how the <code>.mkv</code> was made from it.
-Each section below is one commit of the branch:</p>
+Each section below is one or two commits of the branch:</p>
 <table>
 <thead>
 <tr>
 <th>Section</th>
-<th>Commit</th>
+<th>Commits</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<td><a href="#create-the-sourcedata-subdataset">Create the <code>sourcedata</code> subdataset</a></td>
-<td><code>Add sourcedata subdataset for original material</code></td>
-</tr>
 <tr>
 <td><a href="#add-the-conversion-script">Add the conversion script</a></td>
 <td><code>Add code/convert_to_mkv.py: avi to mkv without re-encoding</code></td>
 </tr>
 <tr>
 <td><a href="#download-the-movie">Download the movie</a></td>
-<td><code>Add Big Buck Bunny avi to sourcedata (download-url from blender.org)</code></td>
+<td><code>Download Big Buck Bunny 480p avi from blender.org</code>, <code>[DATALAD] Added content extracted from archive ...</code></td>
 </tr>
 <tr>
 <td><a href="#convert-with-datalad-run">Convert with <code>datalad run</code></a></td>
 <td><code>[DATALAD RUNCMD] Convert Big Buck Bunny to mkv with the naming convention</code></td>
-</tr>
-<tr>
-<td><a href="#publish">Publish</a></td>
-<td><code>[DATALAD] modified subdataset properties</code></td>
 </tr>
 </tbody>
 </table>
@@ -696,13 +661,6 @@ Each section below is one commit of the branch:</p>
 <h2 id="create-a-branch">Create a branch<a class="headerlink" href="#create-a-branch" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>bunny-run<span class="w"> </span>master
 </code></pre></div>
-<h2 id="create-the-sourcedata-subdataset">Create the <code>sourcedata</code> subdataset<a class="headerlink" href="#create-the-sourcedata-subdataset" title="Permanent link">&para;</a></h2>
-<p>Original material goes into its own dataset, nested in the main one: a <strong>subdataset</strong>.</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>create<span class="w"> </span>-d<span class="w"> </span>.<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add sourcedata subdataset for original material"</span><span class="w"> </span>sourcedata
-</code></pre></div>
-<p><code>-d .</code> creates <code>sourcedata</code> as a new dataset <em>and</em> registers it in the main dataset (<code>.</code>), in one commit.</p>
-<p>A subdataset has its own history and, once published, its own repository. The main dataset only records <em>which version</em> of it it uses (one commit hash).
-This keeps the original material separate from what is derived from it: the raw input can be reused in other projects, and every result points to the exact version of the input it was made from.</p>
 <h2 id="add-the-conversion-script">Add the conversion script<a class="headerlink" href="#add-the-conversion-script" title="Permanent link">&para;</a></h2>
 <p>The conversion is done by a script that is part of the dataset: copy <a href="https://github.com/DynoBaLL/datalad-workshop/blob/bunny-run/code/convert_to_mkv.py"><code>code/convert_to_mkv.py</code></a> into a <code>code/</code> folder and save it:</p>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>save<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add code/convert_to_mkv.py: avi to mkv without re-encoding"</span><span class="w"> </span>code/convert_to_mkv.py
@@ -710,10 +668,6 @@ This keeps the original material separate from what is derived from it: the raw 
 <p>It is a text file, so it goes to git. It runs:</p>
 <div class="highlight"><pre><span></span><code>ffmpeg -v error -y -i &lt;input&gt; -c copy -fflags +bitexact &lt;output.mkv&gt;
 </code></pre></div>
-<ul>
-<li><code>-c copy</code>: only the container changes (avi → mkv). Nothing is re-encoded, so it takes seconds.</li>
-<li><code>-fflags +bitexact</code>: without it, ffmpeg writes a random ID into every mkv, so two identical runs give different files. With it, the same input always gives the same output, byte for byte.</li>
-</ul>
 <p>Keeping the code in the dataset means the provenance record (below) points to code that is versioned with the data.</p>
 <h2 id="download-the-movie">Download the movie<a class="headerlink" href="#download-the-movie" title="Permanent link">&para;</a></h2>
 <div class="admonition note">
@@ -730,66 +684,48 @@ This keeps the original material separate from what is derived from it: the raw 
 </code></pre></div>
 <p><code>7z</code> should now print its version.</p>
 </div>
-<p>Instead of downloading the movie by hand, let DataLad download it into the subdataset:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>sourcedata
+<p>Original material goes into <code>sourcedata/</code>, separate from what is derived from it. Instead of downloading the movie by hand, let DataLad download it there:</p>
+<div class="highlight"><pre><span></span><code>mkdir<span class="w"> </span>sourcedata
+<span class="nb">cd</span><span class="w"> </span>sourcedata
 datalad<span class="w"> </span>download-url<span class="w"> </span>--archive<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Download Big Buck Bunny 480p avi from blender.org"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_stereo.avi.zip
+<span class="nb">cd</span><span class="w"> </span>..
 </code></pre></div>
 <p>In PowerShell, replace the trailing <code>\</code> with a backtick <code>`</code>, or put everything on one line.</p>
 <p><code>download-url</code> downloads the zip, saves it, and records its URL. <code>--archive</code> then unpacks it, saves the <code>.avi</code>, and deletes the zip:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-3
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>log<span class="w"> </span>--oneline<span class="w"> </span>-2
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>... [DATALAD] Added content extracted from archive big_buck_bunny_480p_stereo.avi.zip
+<div class="highlight"><pre><span></span><code>... [DATALAD] Added content extracted from archive sourcedata/big_buck_bunny_480p_stereo.avi.zip
 ... Download Big Buck Bunny 480p avi from blender.org
-... [DATALAD] new dataset
 </code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Why <code>cd sourcedata</code> and no <code>-O</code></p>
-<p>Without <code>-O</code>, the file is saved in the current folder under its name from the URL. <code>-O sourcedata/</code> from the main dataset looks equivalent but, on Windows, DataLad reads it as a file name and saves <code>sourcedata.avi.zip</code> next to the folder.</p>
+<p>Without <code>-O</code>, the file is saved in the current folder under its name from the URL. <code>-O sourcedata/</code> from the top of the dataset looks equivalent but, on Windows, DataLad reads it as a file name and saves <code>sourcedata.avi.zip</code> next to the folder.</p>
 </div>
 <p>Where does the content come from now?</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>big_buck_bunny_480p_stereo.avi
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>sourcedata/big_buck_bunny_480p_stereo.avi
 </code></pre></div>
-<div class="highlight"><pre><span></span><code>whereis big_buck_bunny_480p_stereo.avi (2 copies)
+<div class="highlight"><pre><span></span><code>whereis sourcedata/big_buck_bunny_480p_stereo.avi (2 copies)
     ... -- [datalad-archives]
-    ... -- &lt;you&gt;@&lt;your computer&gt;:.../sourcedata [here]
+    ... -- &lt;you&gt;@&lt;your computer&gt;:... [here]
 
   datalad-archives: dl+archive:MD5E-s156506238--....avi.zip#path=big_buck_bunny_480p_stereo.avi&amp;size=156506028
 </code></pre></div>
 <p>Two copies: yours (<code>[here]</code>), and "inside the zip" (<code>datalad-archives</code>), which DataLad knows how to download from blender.org.
-The <code>.avi</code> never has to be uploaded anywhere: anyone can <code>datalad get</code> it, and DataLad downloads and unpacks the zip for them.</p>
-<h3 id="record-the-new-version-in-the-main-dataset">Record the new version in the main dataset<a class="headerlink" href="#record-the-new-version-in-the-main-dataset" title="Permanent link">&para;</a></h3>
-<div class="admonition note">
-<p class="admonition-title">Windows: update <code>master</code> in the subdataset first</p>
-<p>On Windows the new subdataset works on <code>adjusted/master(unlocked)</code>, and its <code>master</code> does not have the new commits yet. Copy them over first, from inside <code>sourcedata/</code>:</p>
-<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>sync<span class="w"> </span>--no-push<span class="w"> </span>--no-pull<span class="w"> </span>--no-content
-</code></pre></div>
-<p>Otherwise the next <code>datalad save</code> reports nothing to save.</p>
-</div>
-<p>Go back to the main dataset:</p>
-<div class="highlight"><pre><span></span><code><span class="nb">cd</span><span class="w"> </span>..
-datalad<span class="w"> </span>status
-</code></pre></div>
-<div class="highlight"><pre><span></span><code>modified: sourcedata (dataset)
-</code></pre></div>
-<p>The subdataset has new commits, but the main dataset still points to the old one:</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>save<span class="w"> </span>-d<span class="w"> </span>.<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add Big Buck Bunny avi to sourcedata (download-url from blender.org)"</span><span class="w"> </span>sourcedata
-</code></pre></div>
-<p><code>-d .</code> says: save in the main dataset (<code>.</code>) that <code>sourcedata</code> changed.</p>
+Anyone can <code>datalad get</code> it, even if no copy is uploaded anywhere: DataLad downloads and unpacks the zip for them.</p>
 <h2 id="convert-with-datalad-run">Convert with <code>datalad run</code><a class="headerlink" href="#convert-with-datalad-run" title="Permanent link">&para;</a></h2>
 <p>The dataset follows a naming convention, checked automatically on GitHub:</p>
 <div class="highlight"><pre><span></span><code>&lt;Title&gt;.&lt;Year&gt;.&lt;Resolution&gt;.mkv           Sintel.2010.1080p.mkv
 &lt;Title&gt;.&lt;Year&gt;.&lt;Resolution&gt;.&lt;lang&gt;.srt    Sintel.2010.1080p.fr.srt
 </code></pre></div>
-<p><code>datalad run</code> runs a command and saves the result, recording in the commit the exact command, its inputs and its outputs.
-From the main dataset (not from <code>sourcedata/</code>):</p>
+<p><code>datalad run</code> runs a command and saves the result, recording in the commit the exact command, its inputs and its outputs:</p>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>run<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Convert Big Buck Bunny to mkv with the naming convention"</span><span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-i<span class="w"> </span>sourcedata/big_buck_bunny_480p_stereo.avi<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span>-o<span class="w"> </span>Big.Buck.Bunny.2008.480p.mkv<span class="w"> </span><span class="se">\</span>
 <span class="w">  </span><span class="s2">"python code/convert_to_mkv.py {inputs} {outputs}"</span>
 </code></pre></div>
 <ul>
-<li><code>-i</code>: input. DataLad downloads it first (<code>datalad get</code>) if it is not present, even inside a subdataset.</li>
+<li><code>-i</code>: input. DataLad downloads it first (<code>datalad get</code>) if it is not present.</li>
 <li><code>-o</code>: output. DataLad unlocks it, so it can be overwritten, and saves it afterwards.</li>
 <li><code>{inputs}</code> / <code>{outputs}</code>: replaced by the paths given with <code>-i</code> / <code>-o</code>.</li>
 </ul>
@@ -816,9 +752,9 @@ Use it to check that a result is reproducible, or to regenerate the output after
 </code></pre></div>
 <p>If the output is identical, there is nothing to save and no new commit is made:</p>
 <div class="highlight"><pre><span></span><code>action summary:
-  get (notneeded: 3)
+  get (notneeded: 1)
   run (ok: 1)
-  save (notneeded: 2)
+  save (notneeded: 1)
 </code></pre></div>
 <p><code>save (notneeded)</code> is the proof: the same input and command produced exactly the same file.</p>
 <div class="admonition note">
@@ -826,23 +762,9 @@ Use it to check that a result is reproducible, or to regenerate the output after
 <p>If the top commit in <code>git log</code> is <code>git-annex adjusted branch</code>, use the hash of the <code>[DATALAD RUNCMD]</code> commit below it: <code>datalad rerun HEAD</code> would report "No run commits found".</p>
 </div>
 <h2 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h2>
-<p>The subdataset needs its own repository. Create an empty one on GitHub (no README, no license); here it is <a href="https://github.com/DynoBaLL/datalad-workshop-sourcedata"><code>datalad-workshop-sourcedata</code></a>. Doing this on your own data, use your own repository.</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>add<span class="w"> </span>-d<span class="w"> </span>sourcedata<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-sourcedata.git
-datalad<span class="w"> </span>subdatasets<span class="w"> </span>--set-property<span class="w"> </span>url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-sourcedata.git<span class="w"> </span>sourcedata
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
 </code></pre></div>
-<ul>
-<li><code>siblings add -d sourcedata</code>: the subdataset gets GitHub as its <code>origin</code>.</li>
-<li><code>--set-property url</code>: the URL in <code>.gitmodules</code> is where clones install the subdataset from. The default, <code>./sourcedata</code>, only works next to the original. DataLad commits the change itself.</li>
-</ul>
-<p>The subdataset needs no S3: its content can always be downloaded again from blender.org.</p>
-<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin<span class="w"> </span>-r
-</code></pre></div>
-<p><code>-r</code> (recursive) pushes the subdataset first, then the main dataset:</p>
-<ol>
-<li><code>sourcedata</code> goes to its own repository. The <code>.avi</code> is not uploaded.</li>
-<li>The main dataset: <code>origin</code> depends on <code>s3</code> (see <a href="../02_install/#prepare-for-pushing">Install</a>), so the <code>.mkv</code> is uploaded to S3 first, then the branch goes to GitHub.</li>
-</ol>
-<p>On GitHub, set <strong>master</strong> as the default branch of the new repository (Settings → General → Default branch): GitHub picks the first branch pushed, which can be <code>git-annex</code>.</p>
+<p><code>origin</code> depends on <code>s3</code> (see <a href="../02_install/#prepare-for-pushing">Install</a>), so the content of the <code>.avi</code> and the <code>.mkv</code> is uploaded to S3 first, then the branch goes to GitHub.</p>
 <p>Open a pull request from <code>bunny-run</code> to <code>master</code>. This time <strong>Check file names</strong> passes: the new movie is <code>Big.Buck.Bunny.2008.480p.mkv</code>, and files inside <code>sourcedata/</code> are not checked.</p>
 <h2 id="compared-to-bunny">Compared to <code>bunny</code><a class="headerlink" href="#compared-to-bunny" title="Permanent link">&para;</a></h2>
 <table>

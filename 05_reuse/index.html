@@ -1,0 +1,775 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://dynoball.github.io/datalad-workshop/05_reuse/">
+      
+      
+        <link rel="prev" href="../04_run/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Reuse the dataset - DataLad Workshop</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#5-reuse-the-dataset-in-another-project" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="DataLad Workshop" class="md-header__button md-logo" aria-label="DataLad Workshop" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DataLad Workshop
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Reuse the dataset
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="DataLad Workshop" class="md-nav__button md-logo" aria-label="DataLad Workshop" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DataLad Workshop
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01_setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02_install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Install
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03_edit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add a file by hand
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04_run/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Add it the DataLad way
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reuse the dataset
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reuse the dataset
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#create-the-analysis-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the analysis dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-movie-dataset-as-a-subdataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the movie dataset as a subdataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-analysis-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the analysis script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-the-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-with-datalad-rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce with datalad rerun
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-the-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update the input
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-someone-elses-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get someone else's analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#create-the-analysis-dataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Create the analysis dataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-movie-dataset-as-a-subdataset" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the movie dataset as a subdataset
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#add-the-analysis-script" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Add the analysis script
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#run-the-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Run the analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reproduce-with-datalad-rerun" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Reproduce with datalad rerun
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#update-the-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Update the input
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#publish" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Publish
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#get-someone-elses-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Get someone else's analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="5-reuse-the-dataset-in-another-project">5. Reuse the dataset in another project<a class="headerlink" href="#5-reuse-the-dataset-in-another-project" title="Permanent link">&para;</a></h1>
+<p>Repository: <a href="https://github.com/DynoBaLL/datalad-workshop-analysis"><code>datalad-workshop-analysis</code></a></p>
+<p>A new project needs the movies as input: here, a table of their durations.
+Instead of copying the movies, the project includes the whole movie dataset as a <strong>subdataset</strong>: a DataLad dataset nested in another one.</p>
+<p>This is the YODA layout: one dataset per project, with</p>
+<div class="highlight"><pre><span></span><code>datalad-workshop-analysis/
+├── code/              the analysis code
+│   └── durations.py
+├── inputs/
+│   └── movies/        the movie dataset, as a subdataset
+└── durations.csv      the result
+</code></pre></div>
+<p>The analysis dataset records <em>which version</em> of the movie dataset it used (one commit hash). The movie dataset itself is unchanged and knows nothing about the analysis: any number of projects can reuse it.</p>
+<p>Requires <a href="https://ffmpeg.org/download.html">ffmpeg</a>, which comes with <code>ffprobe</code> (<code>ffprobe -version</code> to check).</p>
+<h2 id="create-the-analysis-dataset">Create the analysis dataset<a class="headerlink" href="#create-the-analysis-dataset" title="Permanent link">&para;</a></h2>
+<p>Outside the movie dataset:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>create<span class="w"> </span>-c<span class="w"> </span>yoda<span class="w"> </span>-c<span class="w"> </span>text2git<span class="w"> </span>datalad-workshop-analysis
+<span class="nb">cd</span><span class="w"> </span>datalad-workshop-analysis
+</code></pre></div>
+<ul>
+<li><code>-c yoda</code>: creates <code>code/</code> (always stored in git), a <code>README.md</code> and a <code>CHANGELOG.md</code>.</li>
+<li><code>-c text2git</code>: text files go to git, so <code>durations.csv</code> will be readable directly on GitHub.</li>
+</ul>
+<h2 id="add-the-movie-dataset-as-a-subdataset">Add the movie dataset as a subdataset<a class="headerlink" href="#add-the-movie-dataset-as-a-subdataset" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>clone<span class="w"> </span>-d<span class="w"> </span>.<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop.git<span class="w"> </span>inputs/movies
+</code></pre></div>
+<p><code>-d .</code> clones the movie dataset into <code>inputs/movies</code> <em>and</em> registers it in the analysis dataset (<code>.</code>), in one commit:</p>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>.gitmodules
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>[submodule "inputs/movies"]
+    path = inputs/movies
+    url = https://github.com/DynoBaLL/datalad-workshop.git
+    ...
+</code></pre></div>
+<p>The URL is where anyone who clones the analysis installs the subdataset from.
+As with any clone, only the history comes: the movies stay on S3 until they are needed.</p>
+<h2 id="add-the-analysis-script">Add the analysis script<a class="headerlink" href="#add-the-analysis-script" title="Permanent link">&para;</a></h2>
+<p>Copy <a href="https://github.com/DynoBaLL/datalad-workshop-analysis/blob/master/code/durations.py"><code>code/durations.py</code></a> into <code>code/</code> and save it:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>save<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add code/durations.py: table of movie durations with ffprobe"</span><span class="w"> </span>code/durations.py
+</code></pre></div>
+<p>For each movie it reads title, year and resolution from the file name (the naming convention of the movie dataset), and the duration with <code>ffprobe</code>.</p>
+<h2 id="run-the-analysis">Run the analysis<a class="headerlink" href="#run-the-analysis" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>run<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Compute movie durations"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-i<span class="w"> </span><span class="s2">"inputs/movies/*.mkv"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-o<span class="w"> </span>durations.csv<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"python code/durations.py {outputs} {inputs}"</span>
+</code></pre></div>
+<p>In PowerShell, replace the trailing <code>\</code> with a backtick <code>`</code>, or put everything on one line.</p>
+<ul>
+<li><code>-i "inputs/movies/*.mkv"</code>: every movie of the subdataset. The quotes matter: DataLad expands the pattern, not your shell. DataLad downloads the movies from S3 before running (Sintel is 1.1 GB).</li>
+<li><code>-o durations.csv</code>: the result.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>cat<span class="w"> </span>durations.csv
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>title,year,resolution,duration_s,file
+Sintel,2010,1080p,888.0,Sintel.2010.1080p.mkv
+</code></pre></div>
+<p>The <code>[DATALAD RUNCMD]</code> commit records the pattern as the input:</p>
+<div class="highlight"><pre><span></span><code> "cmd": "python code/durations.py {outputs} {inputs}",
+ "inputs": ["inputs/movies/*.mkv"],
+ "outputs": ["durations.csv"],
+</code></pre></div>
+<p>Together with the subdataset commit recorded in the analysis dataset, this says exactly which movies, in which version, gave this table.</p>
+<p>The movies are not needed any more: drop them to free the space. The result stays, and the movies can be downloaded again at any time:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>drop<span class="w"> </span>inputs/movies/Sintel.2010.1080p.mkv
+</code></pre></div>
+<h2 id="reproduce-with-datalad-rerun">Reproduce with <code>datalad rerun</code><a class="headerlink" href="#reproduce-with-datalad-rerun" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>rerun<span class="w"> </span>&lt;<span class="nb">hash</span><span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span><span class="o">[</span>DATALAD<span class="w"> </span>RUNCMD<span class="o">]</span><span class="w"> </span>commit&gt;
+</code></pre></div>
+<p>DataLad downloads the movies again, reruns the script, and finds the same <code>durations.csv</code>: nothing to save.</p>
+<div class="admonition note">
+<p class="admonition-title">Windows</p>
+<p>If the top commit in <code>git log</code> is <code>git-annex adjusted branch</code>, use the hash of the <code>[DATALAD RUNCMD]</code> commit below it: <code>datalad rerun HEAD</code> would report "No run commits found".</p>
+</div>
+<h2 id="update-the-input">Update the input<a class="headerlink" href="#update-the-input" title="Permanent link">&para;</a></h2>
+<p>When the movie dataset changes, for example once <code>bunny-run</code> is merged into its <code>master</code>, the analysis still uses the old version until you update it:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>update<span class="w"> </span>-d<span class="w"> </span>inputs/movies<span class="w"> </span>--how<span class="w"> </span>merge
+datalad<span class="w"> </span>save<span class="w"> </span>-d<span class="w"> </span>.<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Update movie dataset"</span><span class="w"> </span>inputs/movies
+datalad<span class="w"> </span>rerun<span class="w"> </span>&lt;<span class="nb">hash</span><span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span><span class="o">[</span>DATALAD<span class="w"> </span>RUNCMD<span class="o">]</span><span class="w"> </span>commit&gt;
+</code></pre></div>
+<p><code>rerun</code> expands <code>inputs/movies/*.mkv</code> again, so the new movie is included: <code>durations.csv</code> gets a row for Big Buck Bunny, in a new commit.</p>
+<h2 id="publish">Publish<a class="headerlink" href="#publish" title="Permanent link">&para;</a></h2>
+<p>Create an empty repository on GitHub (no README, no license), then:</p>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>siblings<span class="w"> </span>add<span class="w"> </span>-s<span class="w"> </span>origin<span class="w"> </span>--url<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-analysis.git
+datalad<span class="w"> </span>push<span class="w"> </span>--to<span class="w"> </span>origin
+</code></pre></div>
+<p>No S3 is needed: the analysis dataset itself only contains text (code and <code>durations.csv</code>), and the movies stay in the movie dataset, with its own storage.</p>
+<p>On GitHub, set <strong>master</strong> as the default branch (Settings → General → Default branch): GitHub picks the first branch pushed, which can be <code>git-annex</code>.</p>
+<h2 id="get-someone-elses-analysis">Get someone else's analysis<a class="headerlink" href="#get-someone-elses-analysis" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>clone<span class="w"> </span>https://github.com/DynoBaLL/datalad-workshop-analysis.git
+<span class="nb">cd</span><span class="w"> </span>datalad-workshop-analysis
+datalad<span class="w"> </span>get<span class="w"> </span>-n<span class="w"> </span>inputs/movies
+datalad<span class="w"> </span>rerun<span class="w"> </span>&lt;<span class="nb">hash</span><span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span><span class="o">[</span>DATALAD<span class="w"> </span>RUNCMD<span class="o">]</span><span class="w"> </span>commit&gt;
+</code></pre></div>
+<ul>
+<li><code>get -n inputs/movies</code>: installs the subdataset at the recorded version, without downloading any movie. Without it <code>inputs/movies/</code> is empty, and the pattern <code>inputs/movies/*.mkv</code> matches nothing.</li>
+<li><code>rerun</code>: downloads the movies and recomputes the table.</li>
+</ul>
+<p>You can check the result without asking anyone where the data is.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
