@@ -13,6 +13,14 @@ git checkout -b bunny master
 
 Giving `master` explicitly matters on Windows: it starts the branch from `master`, not from the internal `adjusted/master(unlocked)` branch.
 
+On Windows, switch the new branch to unlocked mode too:
+
+```bash
+git annex adjust --unlock
+```
+
+git-annex does this for you only once, when the dataset is installed. Without it, you are on the plain `bunny` branch and annexed files such as `Sintel.2010.1080p.mkv` show up as small text files, not the movie. You are now on `adjusted/bunny(unlocked)`; `datalad save` and `datalad push` work as usual and push to `bunny`.
+
 ## Add the movie
 
 Download `big_buck_bunny_480p_stereo.avi.zip` from https://download.blender.org/peach/bigbuckbunny_movies/, unzip it, and put the `.avi` at the top of the dataset:

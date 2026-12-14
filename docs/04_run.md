@@ -19,6 +19,8 @@ Requires [ffmpeg](https://ffmpeg.org/download.html) (`ffmpeg -version` to check)
 git checkout -b bunny-run master
 ```
 
+On Windows, then run `git annex adjust --unlock`, as in [Add a file by hand](03_edit.md#create-a-branch).
+
 ## Add the conversion script
 
 The conversion is done by a script that is part of the dataset: copy [`code/convert_to_mkv.py`](https://github.com/DynoBaLL/datalad-workshop/blob/bunny-run/code/convert_to_mkv.py) into a `code/` folder and save it:
