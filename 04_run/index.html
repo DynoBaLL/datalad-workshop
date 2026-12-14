@@ -661,6 +661,7 @@ Each section below is one or two commits of the branch:</p>
 <h2 id="create-a-branch">Create a branch<a class="headerlink" href="#create-a-branch" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>bunny-run<span class="w"> </span>master
 </code></pre></div>
+<p>On Windows, then run <code>git annex adjust --unlock</code>, as in <a href="../03_edit/#create-a-branch">Add a file by hand</a>.</p>
 <h2 id="add-the-conversion-script">Add the conversion script<a class="headerlink" href="#add-the-conversion-script" title="Permanent link">&para;</a></h2>
 <p>The conversion is done by a script that is part of the dataset: copy <a href="https://github.com/DynoBaLL/datalad-workshop/blob/bunny-run/code/convert_to_mkv.py"><code>code/convert_to_mkv.py</code></a> into a <code>code/</code> folder and save it:</p>
 <div class="highlight"><pre><span></span><code>datalad<span class="w"> </span>save<span class="w"> </span>-m<span class="w"> </span><span class="s2">"Add code/convert_to_mkv.py: avi to mkv without re-encoding"</span><span class="w"> </span>code/convert_to_mkv.py

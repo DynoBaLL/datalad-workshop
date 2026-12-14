@@ -561,6 +561,10 @@ It works, but the next page shows what this way loses.</p>
 <div class="highlight"><pre><span></span><code>git<span class="w"> </span>checkout<span class="w"> </span>-b<span class="w"> </span>bunny<span class="w"> </span>master
 </code></pre></div>
 <p>Giving <code>master</code> explicitly matters on Windows: it starts the branch from <code>master</code>, not from the internal <code>adjusted/master(unlocked)</code> branch.</p>
+<p>On Windows, switch the new branch to unlocked mode too:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>adjust<span class="w"> </span>--unlock
+</code></pre></div>
+<p>git-annex does this for you only once, when the dataset is installed. Without it, you are on the plain <code>bunny</code> branch and annexed files such as <code>Sintel.2010.1080p.mkv</code> show up as small text files, not the movie. You are now on <code>adjusted/bunny(unlocked)</code>; <code>datalad save</code> and <code>datalad push</code> work as usual and push to <code>bunny</code>.</p>
 <h2 id="add-the-movie">Add the movie<a class="headerlink" href="#add-the-movie" title="Permanent link">&para;</a></h2>
 <p>Download <code>big_buck_bunny_480p_stereo.avi.zip</code> from https://download.blender.org/peach/bigbuckbunny_movies/, unzip it, and put the <code>.avi</code> at the top of the dataset:</p>
 <div class="highlight"><pre><span></span><code>datalad-workshop/
