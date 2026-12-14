@@ -714,6 +714,15 @@ datalad<span class="w"> </span>download-url<span class="w"> </span>--archive<spa
 </code></pre></div>
 <p>Two copies: yours (<code>[here]</code>), and "inside the zip" (<code>datalad-archives</code>), which DataLad knows how to download from blender.org.
 Anyone can <code>datalad get</code> it, even if no copy is uploaded anywhere: DataLad downloads and unpacks the zip for them.</p>
+<p>The zip itself is annexed content too, with its own key: the <code>MD5E-...avi.zip</code> part of the <code>dl+archive:</code> line. Its URL is recorded on that key, so ask <code>whereis</code> about the key instead of a file:</p>
+<div class="highlight"><pre><span></span><code>git<span class="w"> </span>annex<span class="w"> </span>whereis<span class="w"> </span>--key<span class="w"> </span>MD5E-s156506238--a7f9aa813d65e77b3f8993b439892f27.avi.zip
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>whereis MD5E-s156506238--a7f9aa813d65e77b3f8993b439892f27.avi.zip (1 copy)
+    00000000-0000-0000-0000-000000000001 -- web
+
+  web: https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_stereo.avi.zip
+</code></pre></div>
+<p>The zip has no local copy (<code>--archive</code> deleted it), only the <code>web</code> location: the blender.org URL given to <code>download-url</code>.</p>
 <h2 id="convert-with-datalad-run">Convert with <code>datalad run</code><a class="headerlink" href="#convert-with-datalad-run" title="Permanent link">&para;</a></h2>
 <p>The dataset follows a naming convention, checked automatically on GitHub:</p>
 <div class="highlight"><pre><span></span><code>&lt;Title&gt;.&lt;Year&gt;.&lt;Resolution&gt;.mkv           Sintel.2010.1080p.mkv
