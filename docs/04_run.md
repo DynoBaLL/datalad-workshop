@@ -105,6 +105,21 @@ whereis sourcedata/big_buck_bunny_480p_stereo.avi (2 copies)
 Two copies: yours (`[here]`), and "inside the zip" (`datalad-archives`), which DataLad knows how to download from blender.org.
 Anyone can `datalad get` it, even if no copy is uploaded anywhere: DataLad downloads and unpacks the zip for them.
 
+The zip itself is annexed content too, with its own key: the `MD5E-...avi.zip` part of the `dl+archive:` line. Its URL is recorded on that key, so ask `whereis` about the key instead of a file:
+
+```bash
+git annex whereis --key MD5E-s156506238--a7f9aa813d65e77b3f8993b439892f27.avi.zip
+```
+
+```
+whereis MD5E-s156506238--a7f9aa813d65e77b3f8993b439892f27.avi.zip (1 copy)
+    00000000-0000-0000-0000-000000000001 -- web
+
+  web: https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_480p_stereo.avi.zip
+```
+
+The zip has no local copy (`--archive` deleted it), only the `web` location: the blender.org URL given to `download-url`.
+
 ## Convert with `datalad run`
 
 The dataset follows a naming convention, checked automatically on GitHub:
